@@ -1,0 +1,216 @@
+{
+  "build_id": "bld_01K0A2Z6RMTH7N4J9W8G5A2B03",
+  "corrections": [],
+  "data_status": "fixture",
+  "events": [
+    {
+      "claims": [
+        {
+          "claim_type": "occurrence",
+          "confidence": 0.96,
+          "core": true,
+          "evidence": [
+            {
+              "quote": "The Valdenian Geological Institute said it recorded an offshore earthquake west of the Kestrel Basin shortly before 13:40 UTC.",
+              "source_id": "src_01K0A2Z6RMTH7N4J9W8G5A2D01",
+              "span_hash": "sha256-16:385be261fc5584a2",
+              "stance": "supports"
+            },
+            {
+              "source_id": "src_01K0A2Z6RMTH7N4J9W8G5A2D02",
+              "span_hash": "sha256-16:795ddb1881302517",
+              "stance": "supports"
+            },
+            {
+              "source_id": "src_01K0A2Z6RMTH7N4J9W8G5A2D09",
+              "span_hash": "sha256-16:9f3786183cdb4afb",
+              "stance": "supports"
+            }
+          ],
+          "extractor_version": "claims-0.1.0",
+          "first_seen": "2026-07-19T14:05:00Z",
+          "human_reviewed": false,
+          "id": "clm_01K0A2Z6RMTH7N4J9W8G5A2C01",
+          "last_evaluated": "2026-07-19T16:00:00Z",
+          "ruleset_version": "v1",
+          "status": "verified",
+          "text": "The Valdenian Geological Institute recorded an offshore earthquake west of the Kestrel Basin."
+        },
+        {
+          "claim_type": "quantity",
+          "confidence": 0.92,
+          "core": true,
+          "evidence": [
+            {
+              "source_id": "src_01K0A2Z6RMTH7N4J9W8G5A2D01",
+              "span_hash": "sha256-16:8cd7a49396158d88",
+              "stance": "supports"
+            },
+            {
+              "source_id": "src_01K0A2Z6RMTH7N4J9W8G5A2D02",
+              "span_hash": "sha256-16:795ddb1881302517",
+              "stance": "supports"
+            },
+            {
+              "source_id": "src_01K0A2Z6RMTH7N4J9W8G5A2D09",
+              "span_hash": "sha256-16:9f3786183cdb4afb",
+              "stance": "supports"
+            }
+          ],
+          "extractor_version": "claims-0.1.0",
+          "first_seen": "2026-07-19T15:10:00Z",
+          "human_reviewed": false,
+          "id": "clm_01K0A2Z6RMTH7N4J9W8G5A2C02",
+          "last_evaluated": "2026-07-19T16:00:00Z",
+          "ruleset_version": "v1",
+          "status": "verified",
+          "text": "The institute placed the offshore earthquake at magnitude 6.4."
+        },
+        {
+          "claim_type": "organizational_action",
+          "confidence": 0.7,
+          "core": false,
+          "evidence": [
+            {
+              "source_id": "src_01K0A2Z6RMTH7N4J9W8G5A2D02",
+              "span_hash": "sha256-16:795ddb1881302517",
+              "stance": "supports"
+            }
+          ],
+          "extractor_version": "claims-0.1.0",
+          "first_seen": "2026-07-19T16:00:00Z",
+          "human_reviewed": false,
+          "id": "clm_01K0A2Z6RMTH7N4J9W8G5A2C03",
+          "last_evaluated": "2026-07-19T16:00:00Z",
+          "ruleset_version": "v1",
+          "status": "proposed",
+          "text": "The Kestrel Islands Port Authority suspended container operations at the Northgate terminal."
+        }
+      ],
+      "confidence": 0.934,
+      "data_status": "fixture",
+      "entities": [
+        {
+          "id": "geo-xa",
+          "name": "Valdenia",
+          "type": "country"
+        },
+        {
+          "id": "geo-xc",
+          "name": "Kestrel Islands",
+          "type": "country"
+        },
+        {
+          "id": "org-kestrel-port-authority",
+          "name": "Kestrel Port Authority",
+          "type": "organization"
+        },
+        {
+          "id": "org-valdenian-geological-institute",
+          "name": "Valdenian Geological Institute",
+          "type": "organization"
+        }
+      ],
+      "first_seen": "2026-07-19T14:05:00Z",
+      "headline": "Kestrel Islands port authority issues coastal wave advisory after offshore earthquake",
+      "id": "evt_01K0A2Z6RMTH7N4J9W8G5A2E01",
+      "importance": 0.283,
+      "independent_source_count": 3,
+      "language": "en",
+      "last_change_type": "confirmed",
+      "last_updated": "2026-07-19T16:00:00Z",
+      "locations": [
+        "XA",
+        "XA-KB",
+        "XC"
+      ],
+      "merged_from": [],
+      "provenance": {
+        "build_id": "bld_01K0A2Z6RMTH7N4J9W8G5A2B03",
+        "code_version": "0.1.0",
+        "ruleset_version": "v1",
+        "schema_version": "0.1.0"
+      },
+      "published_at": "2026-07-19T16:00:00Z",
+      "ranking_hints": {
+        "affected_population": 0.34,
+        "duplication_ratio": 0.0,
+        "economic_consequence": 0.22,
+        "escalation_potential": 0.18,
+        "geographic_scope": 0.3,
+        "institutional_consequence": 0.26,
+        "irreversibility": 0.15,
+        "novelty": 0.72,
+        "persistence": 0.24,
+        "policy_significance": 0.2,
+        "scientific_significance": 0.68,
+        "security_consequence": 0.12
+      },
+      "schema_version": "0.1.0",
+      "slug": "kestrel-islands-coastal-wave-advisory",
+      "sources": [
+        {
+          "content_hash": "sha256:ffc319117a9da40df35ad8ff555649b09f232c16350a9b7a96707c322c85e0da",
+          "id": "src_01K0A2Z6RMTH7N4J9W8G5A2D01",
+          "independence_group": "valdenia-public-broadcasting",
+          "language": "en",
+          "published_at": "2026-07-19T13:52:00Z",
+          "publisher_id": "pub_01K0A2Z6RMTH7N4J9W8G5A2M5T",
+          "publisher_name": "Valdenia Public Broadcasting",
+          "reliability_tier": "A",
+          "retrieved_at": "2026-07-19T14:04:12Z",
+          "source_type": "primary_reporting",
+          "title": "Offshore earthquake recorded west of the Kestrel Basin",
+          "url": "https://vpb.example/news/2026/07/19/kestrel-basin-offshore-earthquake"
+        },
+        {
+          "content_hash": "sha256:74c2a56604647cf96bbab9279926faae2e35efe3b971157be4341e29122eaf0f",
+          "id": "src_01K0A2Z6RMTH7N4J9W8G5A2D02",
+          "independence_group": "kestrel-chronicle",
+          "language": "en",
+          "published_at": "2026-07-19T15:41:00Z",
+          "publisher_id": "pub_01K0A2Z6RMTH7N4J9W8G5A2P03",
+          "publisher_name": "The Kestrel Chronicle",
+          "reliability_tier": "B",
+          "retrieved_at": "2026-07-19T15:58:30Z",
+          "source_type": "primary_reporting",
+          "title": "Port authority issues coastal wave advisory for three districts",
+          "url": "https://kc.example/2026/07/19/coastal-wave-advisory"
+        },
+        {
+          "content_hash": "sha256:6d01d4c20c5b0b0697eb9486b3ccf1f399fbf349f965245cfc496d7c68419c0a",
+          "id": "src_01K0A2Z6RMTH7N4J9W8G5A2D09",
+          "independence_group": "openwire-aggregator",
+          "language": "en",
+          "published_at": "2026-07-19T14:58:00Z",
+          "publisher_id": "pub_01K0A2Z6RMTH7N4J9W8G5A2P06",
+          "publisher_name": "Openwire Aggregator",
+          "reliability_tier": "D",
+          "retrieved_at": "2026-07-19T15:08:11Z",
+          "source_type": "aggregation",
+          "title": "Roundup: offshore quake reported near the Kestrel Basin",
+          "url": "https://ow.example/feed/2026/07/19/kestrel-basin-roundup"
+        }
+      ],
+      "split_into": [],
+      "status": "confirmed",
+      "summary": "The Kestrel Islands Port Authority issued a coastal wave advisory for three port districts after an offshore earthquake west of the Kestrel Basin, and suspended container operations at the Northgate terminal pending review.",
+      "superseded_by": null,
+      "supersedes": null,
+      "topics": [
+        "science",
+        "world"
+      ],
+      "version": 3
+    }
+  ],
+  "expected_change_types": {
+    "evt_01K0A2Z6RMTH7N4J9W8G5A2E01": "confirmed"
+  },
+  "name": "confirmed",
+  "published_at": "2026-07-19T16:00:00Z",
+  "removed": [],
+  "schema_version": "0.1.0",
+  "step": 3,
+  "summary": "Two sources in distinct independence groups, both tier A/B, corroborate the core claims. Rule R2 is satisfied and the event reaches confirmed."
+}

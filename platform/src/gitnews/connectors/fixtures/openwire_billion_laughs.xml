@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  HOSTILE SAMPLE. Synthetic. Openwire Aggregator does not exist; openwire.example is an
+  RFC 2606 reserved domain and cannot resolve.
+
+  This is the entity-expansion attack ("billion laughs"): nested entity definitions where
+  each level references the one below ten times, so a naive parser expands the document
+  exponentially and exhausts memory before reading a single item.
+
+  The expansion factor here is deliberately SMALL: four levels, about 10^4 characters, not
+  the 10^9 of the real attack. The structure is what matters: defusedxml refuses this at the
+  DOCTYPE declaration, before any expansion is attempted, so a larger payload would prove
+  nothing extra while making this file genuinely dangerous for any unrelated tool that
+  happens to parse the repository.
+
+  Expected outcome: gitnews.connectors.rss.parse_feed raises HostileFeedError.
+-->
+<!DOCTYPE rss [
+  <!ENTITY lol0 "aaaaaaaaaa">
+  <!ENTITY lol1 "&lol0;&lol0;&lol0;&lol0;&lol0;&lol0;&lol0;&lol0;&lol0;&lol0;">
+  <!ENTITY lol2 "&lol1;&lol1;&lol1;&lol1;&lol1;&lol1;&lol1;&lol1;&lol1;&lol1;">
+  <!ENTITY lol3 "&lol2;&lol2;&lol2;&lol2;&lol2;&lol2;&lol2;&lol2;&lol2;&lol2;">
+]>
+<rss version="2.0">
+  <channel>
+    <title>Openwire Aggregator</title>
+    <link>https://openwire.example/</link>
+    <description>&lol3;</description>
+    <item>
+      <title>&lol3;</title>
+      <link>https://openwire.example/2026/07/18/item</link>
+      <pubDate>Sat, 18 Jul 2026 10:00:00 GMT</pubDate>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,47 @@
+{
+  "build_id": "bld_01K0A2Z6RMTH7N4J9W8G5A2G01",
+  "data_status": "fixture",
+  "entries": [
+    {
+      "components": {
+        "affected_population": 0.016,
+        "confidence_penalty": -0.018,
+        "duplication_penalty": 0.0,
+        "economic_consequence": 0.064,
+        "escalation_potential": 0.006,
+        "geographic_scope": 0.015,
+        "institutional_consequence": 0.048,
+        "irreversibility": 0.014,
+        "novelty": 0.074,
+        "persistence": 0.011,
+        "policy_significance": 0.064,
+        "scientific_significance": 0.038,
+        "security_consequence": 0.018
+      },
+      "confidence": 0.82,
+      "event_id": "evt_01K0A2Z6RMTH7N4J9W8G5A2E05",
+      "freshness": 0.986,
+      "headline": "Meridia opens consultation on dual-use software export controls",
+      "importance": 0.351,
+      "path": "events/2026/07/19/18/evt_01K0A2Z6RMTH7N4J9W8G5A2E05.json",
+      "rank": 1,
+      "rank_score": 0.349
+    }
+  ],
+  "generated_at": "2026-07-19T19:00:00Z",
+  "profile": "technology",
+  "schema_version": "0.1.0",
+  "weights": {
+    "affected_population": 0.09,
+    "economic_consequence": 0.16,
+    "escalation_potential": 0.03,
+    "geographic_scope": 0.05,
+    "institutional_consequence": 0.1,
+    "irreversibility": 0.07,
+    "novelty": 0.12,
+    "persistence": 0.05,
+    "policy_significance": 0.1,
+    "scientific_significance": 0.16,
+    "security_consequence": 0.07
+  }
+}

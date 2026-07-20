@@ -1,0 +1,204 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "source.schema.json",
+  "title": "GIT News source document",
+  "description": "A source document is one retrieved artifact -- an article, bulletin, filing or release. It is NOT a publisher: 'Valdenia Public Broadcasting' is a publisher (pub_) with a registry entry, and each thing it publishes is a document (src_) pointing at that entry. The README's sketch collapsed the two into a `publisher` string, which makes reliability, ownership and independence unstateable per-outlet (ADR-0009).\n\nTwo views are defined:\n\n  - EmbeddedSource -- what appears in an event's sources[]. Everything a consumer needs to judge the evidence, and nothing else.\n  - SourceDocument -- the full record, adding retrieval, compliance and parse metadata (guide 8.5, 25.2). Mostly operational; it is defined publicly so a self-hoster's store is contract-checked too.\n\nSourceDocument repeats EmbeddedSource's properties rather than composing with allOf, because additionalProperties:false does not see through allOf and would reject every inherited field. The duplication is deliberate and the cost of getting a typo'd field rejected.\n\nThe root of this file validates a SourceDocument.",
+  "$ref": "#/$defs/SourceDocument",
+  "$defs": {
+    "RobotsState": {
+      "title": "RobotsState",
+      "description": "What the publisher's robots directives said at fetch time. Recorded per document, not just per publisher, because a policy that changed after retrieval must not retroactively relabel what was already collected. 'unknown' is a real answer and is preferable to defaulting to 'allowed' (guide 24, BUILD_PLAN 2.11).",
+      "enum": ["allowed", "disallowed", "unknown"]
+    },
+
+    "Redistribution": {
+      "title": "Redistribution",
+      "description": "How much of this document GIT News is permitted to republish. Drives the quotation ceiling on evidence edges. Values decided here; the guide fixes the requirement (25.1) but not the vocabulary:\n  none          -- may not be redistributed at all; only its existence is recorded\n  metadata_only -- title, URL, publisher, timestamps\n  quote_limited -- metadata plus bounded quotation, per quotation_limit\n  full_text     -- may be republished in full (open licences, public-domain filings)",
+      "enum": ["none", "metadata_only", "quote_limited", "full_text"]
+    },
+
+    "ParseStatus": {
+      "title": "ParseStatus",
+      "description": "Outcome of normalizing the fetched document. 'partial' exists so a document that yielded a headline but no body is usable as weak evidence while being visibly incomplete, rather than being either discarded or silently treated as whole.",
+      "enum": ["ok", "partial", "failed"]
+    },
+
+    "EmbeddedSource": {
+      "title": "EmbeddedSource",
+      "description": "A source document as it appears in an event's sources[]: the per-event evidence view. Carries no reciprocal claim array -- the single directed edge list lives on claims[].evidence (ADR-0010).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "content_hash",
+        "id",
+        "independence_group",
+        "language",
+        "published_at",
+        "publisher_id",
+        "publisher_name",
+        "reliability_tier",
+        "retrieved_at",
+        "source_type",
+        "title",
+        "url"
+      ],
+      "properties": {
+        "id": { "$ref": "common.defs.json#/$defs/SourceId" },
+
+        "publisher_id": {
+          "description": "Points into sources/registry.json. The registry, not this record, is authoritative for tier and ownership.",
+          "$ref": "common.defs.json#/$defs/PublisherId"
+        },
+
+        "publisher_name": {
+          "description": "Denormalized display name so an event file is readable standalone, without resolving the registry. Denormalization is accepted here for exactly one reason -- an event file is the unit a human opens in a diff -- and it is regenerated from the registry on every build rather than edited in place.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+
+        "title": {
+          "description": "The document's own title. Bounded: source-controlled text is hostile input (guide 24).",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+
+        "url": {
+          "description": "The public URL a reader should follow. Attribution and source-link preservation are licence conditions (README line 953), so this is required, not decorative.",
+          "$ref": "common.defs.json#/$defs/Url"
+        },
+
+        "published_at": {
+          "description": "When the publisher published it. Distinct from retrieved_at: the gap between them is ingestion lag, and collapsing the two would make lag unmeasurable.",
+          "$ref": "common.defs.json#/$defs/Timestamp"
+        },
+
+        "retrieved_at": { "$ref": "common.defs.json#/$defs/Timestamp" },
+
+        "source_type": { "$ref": "common.defs.json#/$defs/SourceType" },
+
+        "independence_group": {
+          "description": "The corroboration unit. Two documents sharing this value are one confirmation, not two -- syndication, shared ownership, and copied wire text all collapse into one group (README line 416). Getting this wrong manufactures independent confirmation out of a single report, which is the single most consequential failure mode in the system.",
+          "$ref": "common.defs.json#/$defs/Slug"
+        },
+
+        "reliability_tier": {
+          "description": "Denormalized from the registry, for the same standalone-readability reason as publisher_name.",
+          "$ref": "common.defs.json#/$defs/ReliabilityTier"
+        },
+
+        "language": { "$ref": "common.defs.json#/$defs/LanguageTag" },
+
+        "content_hash": {
+          "description": "Exact hash of the retrieved bytes. Makes the document immutable by reference (guide 9.3): a publisher silently editing an article changes this hash, so the substitution is detectable rather than invisible.",
+          "$ref": "common.defs.json#/$defs/ContentHash"
+        }
+      }
+    },
+
+    "SourceDocument": {
+      "title": "SourceDocument",
+      "description": "The full source-document record: everything in EmbeddedSource plus retrieval, compliance and parse metadata. Compliance fields are required rather than optional because BUILD_PLAN 2.11 makes them a connector obligation -- an optional licence field is one that gets left blank, and a blank licence field is indistinguishable from permission.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "canonical_url",
+        "connector_version",
+        "content_hash",
+        "fetched_url",
+        "id",
+        "independence_group",
+        "language",
+        "license",
+        "normalized_text_hash",
+        "parse_status",
+        "paywalled",
+        "published_at",
+        "publisher_id",
+        "publisher_name",
+        "quotation_limit",
+        "redistribution",
+        "reliability_tier",
+        "retrieved_at",
+        "robots_state",
+        "source_type",
+        "title",
+        "url"
+      ],
+      "properties": {
+        "id": { "$ref": "common.defs.json#/$defs/SourceId" },
+        "publisher_id": { "$ref": "common.defs.json#/$defs/PublisherId" },
+        "publisher_name": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "url": { "$ref": "common.defs.json#/$defs/Url" },
+        "published_at": { "$ref": "common.defs.json#/$defs/Timestamp" },
+        "retrieved_at": { "$ref": "common.defs.json#/$defs/Timestamp" },
+        "source_type": { "$ref": "common.defs.json#/$defs/SourceType" },
+        "independence_group": { "$ref": "common.defs.json#/$defs/Slug" },
+        "reliability_tier": { "$ref": "common.defs.json#/$defs/ReliabilityTier" },
+        "language": { "$ref": "common.defs.json#/$defs/LanguageTag" },
+        "content_hash": { "$ref": "common.defs.json#/$defs/ContentHash" },
+
+        "canonical_url": {
+          "description": "The URL after canonicalization -- tracking parameters stripped, host and scheme normalized. Kept separate from fetched_url because deduplication compares canonical form while attribution must link to what was actually retrieved.",
+          "$ref": "common.defs.json#/$defs/Url"
+        },
+
+        "fetched_url": {
+          "description": "The URL actually requested, after redirects. Preserved so a disputed retrieval can be reproduced exactly.",
+          "$ref": "common.defs.json#/$defs/Url"
+        },
+
+        "author": {
+          "description": "Optional: many wire items, bulletins and filings are genuinely unattributed, and inventing a byline to fill a required field would be a fabrication.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+
+        "normalized_text_hash": {
+          "description": "Hash of the text after NFKC folding, casefolding and punctuation stripping (gitnews.core.hashing.normalize_text). This is the near-duplicate fingerprint: two syndicated copies differing only in typographic quotes or a trailing byline collapse to the same value. Publishable precisely because it is a fingerprint and not text -- fingerprints are public, text is not (ADR-0013).",
+          "$ref": "common.defs.json#/$defs/ContentHash"
+        },
+
+        "paywalled": {
+          "description": "Whether retrieval required or bypassed a paywall. Recorded so an access-policy audit does not depend on re-fetching.",
+          "type": "boolean"
+        },
+
+        "robots_state": { "$ref": "#/$defs/RobotsState" },
+
+        "license": {
+          "description": "SPDX identifier where one applies, otherwise a short policy label. 'unknown' is permitted and is the honest value where a publisher states no terms; it constrains redistribution rather than excusing it.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+
+        "redistribution": { "$ref": "#/$defs/Redistribution" },
+
+        "quotation_limit": {
+          "description": "Maximum characters of this document that may appear as a quote on an evidence edge. Zero means no quotation at all. The evidence-edge cap of 300 characters is a ceiling, not a licence: whichever is lower wins.",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 300
+        },
+
+        "connector_version": {
+          "description": "Which connector produced this record. A parsing regression is traceable to a connector version rather than inferred from retrieval dates.",
+          "$ref": "common.defs.json#/$defs/VersionString"
+        },
+
+        "parse_status": { "$ref": "#/$defs/ParseStatus" },
+
+        "schema_version": {
+          "description": "Optional here, unlike on published ledger records. A SourceDocument normally lives in the operational store rather than the public repository (ADR-0013); when one is serialized standalone it should carry the version, but requiring it would force the field into every in-memory store row for no benefit.",
+          "$ref": "common.defs.json#/$defs/SchemaVersion"
+        },
+
+        "data_status": { "$ref": "common.defs.json#/$defs/DataStatus" }
+      }
+    }
+  }
+}

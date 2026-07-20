@@ -1,0 +1,18 @@
+{
+  "build_id": "bld_01K0A2Z6RMTH7N4J9W8G5A2M8X",
+  "commit": "8d6a3b2c80f72c6b",
+  "data_status": "fixture",
+  "events": {
+    "confirmed": 1
+  },
+  "id": "upd_01K0A2Z6RMTH7N4J9W8G5A2M7W",
+  "manifest_url": "/updates/2026/07/19/1900.jsonl",
+  "published_at": "2026-07-19T19:00:00Z",
+  "retry_count": 0,
+  "schema_version": "0.1.0",
+  "signature_alg": "hmac-sha256",
+  "topics": [
+    "science",
+    "world"
+  ]
+}

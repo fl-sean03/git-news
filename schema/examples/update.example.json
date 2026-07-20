@@ -1,0 +1,35 @@
+{
+  "added": [],
+  "base_commit": "4f2c9a1e8b3d7c6a5f0e2d1b9c8a7f6e5d4c3b2a",
+  "build_id": "bld_01K0A2Z6RMTH7N4J9W8G5A2M8X",
+  "commit": null,
+  "confirmed": [
+    "evt_01K0A2Z6RMTH7N4J9W8G5A2M1P"
+  ],
+  "corrected": [],
+  "counts": {
+    "added": 0,
+    "confirmed": 1,
+    "corrected": 0,
+    "merged": 0,
+    "metadata_only": 0,
+    "modified": 0,
+    "rank_changed": 0,
+    "removed": 0,
+    "retracted": 0,
+    "split": 0,
+    "superseded": 0
+  },
+  "data_status": "fixture",
+  "id": "upd_01K0A2Z6RMTH7N4J9W8G5A2M7W",
+  "merged": [],
+  "metadata_only": [],
+  "modified": [],
+  "published_at": "2026-07-19T19:00:00Z",
+  "rank_changed": [],
+  "removed": [],
+  "retracted": [],
+  "schema_version": "0.1.0",
+  "split": [],
+  "superseded": []
+}

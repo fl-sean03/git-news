@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "source-registry.schema.json",
+  "title": "GIT News source registry",
+  "description": "sources/registry.json -- the public list of publishers GIT News ingests from (guide 25.2). The README promises that 'The source registry and independence graph are public' (line 428); this file is that promise in machine-readable form.\n\nA publisher is not a document. The registry holds the durable facts about an outlet -- who owns it, which corroboration group it belongs to, what its terms permit -- and each retrieved document points at it by id (ADR-0009). Denormalizing reliability_tier onto every document instead would mean a tier revision required rewriting history.\n\nThe compliance fields are not paperwork. Independence is what stops ten syndicated copies of one wire report counting as ten confirmations, and access_method plus last_policy_review are what make 'source access complies with applicable licences, contracts, terms and robots directives' (README line 803) an auditable statement rather than an aspiration.\n\nSort order, which JSON Schema cannot express: publishers ascending by id.\n\nAdding a REAL publisher to this registry is an outward-facing act requiring approval, not an implementation decision (BUILD_PLAN 3.6).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["data_status", "generated_at", "publishers", "schema_version"],
+  "properties": {
+    "schema_version": { "$ref": "common.defs.json#/$defs/SchemaVersion" },
+    "generated_at": { "$ref": "common.defs.json#/$defs/Timestamp" },
+    "data_status": { "$ref": "common.defs.json#/$defs/DataStatus" },
+    "publishers": {
+      "description": "May be empty -- a bootstrapping deployment with no approved sources is a legitimate state, and an empty registry is a more honest representation of it than an absent file.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/Publisher" },
+      "uniqueItems": true
+    }
+  },
+
+  "$defs": {
+    "AccessMethod": {
+      "title": "AccessMethod",
+      "description": "How this publisher's material is obtained. Recorded because the permission analysis differs per method -- a published feed carries different expectations than page scraping -- so the method has to be visible for the compliance claim to be checkable. Values decided here; guide 25.2 requires the field but does not fix the vocabulary.",
+      "enum": ["rss", "atom", "json_feed", "api", "sitemap", "html"]
+    },
+
+    "Publisher": {
+      "title": "Publisher",
+      "description": "One registered publisher.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "access_method",
+        "country",
+        "homepage",
+        "id",
+        "independence_group",
+        "last_policy_review",
+        "name",
+        "ownership_group",
+        "reliability_tier"
+      ],
+      "properties": {
+        "id": { "$ref": "common.defs.json#/$defs/PublisherId" },
+
+        "name": {
+          "description": "Display name, used for attribution.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+
+        "reliability_tier": {
+          "description": "A through D. Tiers A and B are the only ones that satisfy confirmation rules R2 and R3 (BUILD_PLAN 2.7), so this field decides what can reach `verified`. Published rather than internal for that reason.",
+          "$ref": "common.defs.json#/$defs/ReliabilityTier"
+        },
+
+        "ownership_group": {
+          "description": "Who owns this outlet. Distinct from independence_group: common ownership implies non-independence, but non-independence also arises from syndication and shared reporting chains between separately-owned outlets. Keeping them separate means the graph can express 'independently owned but running the same wire copy'.",
+          "$ref": "common.defs.json#/$defs/Slug"
+        },
+
+        "independence_group": {
+          "description": "The corroboration unit. Publishers sharing this value count once toward independent_source_count, however many of them file. This is the single field that most directly determines whether an event reaches `confirmed`.",
+          "$ref": "common.defs.json#/$defs/Slug"
+        },
+
+        "homepage": { "$ref": "common.defs.json#/$defs/Url" },
+
+        "country": {
+          "description": "Alpha-2 only -- a publisher is registered in a country, not a subdivision.",
+          "$ref": "common.defs.json#/$defs/Iso3166Alpha2"
+        },
+
+        "terms_url": {
+          "description": "Optional: many publishers have no discoverable terms page, and a fabricated URL is worse than an absent field.",
+          "$ref": "common.defs.json#/$defs/Url"
+        },
+
+        "license": {
+          "description": "Optional. SPDX identifier where one applies, otherwise a short policy label. Absence means 'no stated licence', which constrains redistribution rather than permitting it.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+
+        "robots_policy": {
+          "description": "Optional URL of the robots.txt this publisher's access is evaluated against. The per-document evaluation result is recorded separately on each SourceDocument as robots_state, because a policy that changed after retrieval must not retroactively relabel what was already collected.",
+          "$ref": "common.defs.json#/$defs/Url"
+        },
+
+        "access_method": { "$ref": "#/$defs/AccessMethod" },
+
+        "last_policy_review": {
+          "description": "When a human last checked this publisher's terms, robots directives and licence. Required and public: an unreviewed source is a liability, and a stale date is visible in a way that an absent field would not be.",
+          "$ref": "common.defs.json#/$defs/Timestamp"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "claim_type": "quantity",
+  "confidence": 0.94,
+  "core": true,
+  "evidence": [
+    {
+      "quote": "The institute recorded a magnitude 6.4 event in the Kestrel Basin at 17:41 UTC.",
+      "source_id": "src_01K0A2Z6RMTH7N4J9W8G5A2M3R",
+      "span_hash": "sha256-16:c736c13df21d2218",
+      "stance": "supports"
+    },
+    {
+      "source_id": "src_01K0A2Z6RMTH7N4J9W8G5A2M4S",
+      "span_hash": "sha256-16:d02e88ab37e655a8",
+      "stance": "supports"
+    }
+  ],
+  "extractor_version": "claims-0.1.0",
+  "first_seen": "2026-07-19T17:58:12Z",
+  "human_reviewed": false,
+  "id": "clm_01K0A2Z6RMTH7N4J9W8G5A2M2Q",
+  "last_evaluated": "2026-07-19T18:37:44Z",
+  "ruleset_version": "v1",
+  "status": "verified",
+  "text": "The Valdenian Geological Institute recorded a magnitude 6.4 earthquake in the Kestrel Basin."
+}

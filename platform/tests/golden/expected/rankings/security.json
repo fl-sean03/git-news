@@ -1,0 +1,21 @@
+{
+  "build_id": "bld_01K0A2Z6RMTH7N4J9W8G5A2G01",
+  "data_status": "fixture",
+  "entries": [],
+  "generated_at": "2026-07-19T19:00:00Z",
+  "profile": "security",
+  "schema_version": "0.1.0",
+  "weights": {
+    "affected_population": 0.13,
+    "economic_consequence": 0.05,
+    "escalation_potential": 0.16,
+    "geographic_scope": 0.08,
+    "institutional_consequence": 0.1,
+    "irreversibility": 0.1,
+    "novelty": 0.01,
+    "persistence": 0.04,
+    "policy_significance": 0.08,
+    "scientific_significance": 0.01,
+    "security_consequence": 0.24
+  }
+}

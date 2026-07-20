@@ -6,10 +6,11 @@
 
 **Version-controlled news infrastructure for humans, software, and autonomous agents.**
 
-[![Build](https://img.shields.io/github/actions/workflow/status/fl-sean03/git-news/publish.yml?branch=main&label=live%20feed&style=flat-square)](../../actions)
+[![Validate](https://img.shields.io/github/actions/workflow/status/fl-sean03/git-news/validate.yml?branch=main&label=validate&style=flat-square)](../../actions)
 [![Latest update](https://img.shields.io/github/last-commit/fl-sean03/git-news?label=last%20update&style=flat-square)](../../commits/main)
-[![Schema](https://img.shields.io/badge/schema-v1.0-111111?style=flat-square)](schema/event.schema.json)
-[![License](https://img.shields.io/badge/license-CC%20BY%204.0-111111?style=flat-square)](LICENSE)
+[![Schema](https://img.shields.io/badge/schema-0.1.0-111111?style=flat-square)](schema/event.schema.json)
+[![License](https://img.shields.io/badge/code-Apache--2.0-111111?style=flat-square)](LICENSE-CODE)
+[![Data license](https://img.shields.io/badge/data-CC%20BY--NC%204.0-111111?style=flat-square)](LICENSE-DATA)
 [![Status](https://img.shields.io/badge/status-early%20development-d29922?style=flat-square)](STATUS.md)
 
 [**Read the latest**](latest.md) · [**Browse events**](events/) · [**View the raw feed**](latest.json) · [**API docs**](docs/API.md) · [**Subscribe**](docs/SUBSCRIBE.md)
@@ -20,15 +21,17 @@
 
 > ### ⚠️ Status: early development
 >
-> **This repository is a specification and design target, not a running service.**
+> **No feed is published. Nothing in this repository describes the real world.**
 >
-> The README below describes GIT News as it is intended to work when complete. It is written in the present tense deliberately — it is the contract the implementation is being built against. Today, almost none of it exists yet.
+> The README below describes GIT News as it is intended to work when complete. It is written in the present tense deliberately — it is the contract the implementation is being built against. Parts of it now exist; most of it does not.
 >
-> **Not yet available:** the live feed, `latest.md` / `latest.json` / `latest.jsonl`, event and update files, rankings, digests, RSS/Atom feeds, archives, the `gitnews` CLI, the npm / PyPI / Go / Cargo SDKs, the Homebrew tap, the webhook relay, and the SSE stream. Install and clone commands in this document **will not work yet**, and the hosted endpoints (`relay.git-news.local`, `stream.git-news.local`) are placeholders.
+> **What exists and is tested:** the frozen public schemas (`0.1.0`), the deterministic publisher, the ranking and editorial-policy engines, the `gitnews` CLI in local-repository mode, and a synthetic fixture corpus that exercises the full publication loop. Two rebuilds of the same corpus are byte-identical.
 >
-> **What exists:** this README, the repository, and work in progress toward the schema and ingestion pipeline.
+> **Not yet available:** any live feed. There is **no ingestion** — not one real source has ever been read — and therefore no `latest.md` / `latest.json` / `latest.jsonl`, no event, update, ranking, digest, or archive files in this repository. Also absent: deduplication and clustering at scale, the HTTP API, the webhook relay, the SSE stream, RSS/Atom feeds, and the npm / PyPI / Go / Cargo SDKs and Homebrew tap. Install and clone commands in this document **will not work**, and the hosted endpoints (`relay.git-news.local`, `stream.git-news.local`) are placeholders.
 >
-> Treat every capability below as planned until [`STATUS.md`](STATUS.md) says otherwise. Follow the commit history for real progress.
+> **Every example below is synthetic.** All events, publishers, organisations and places are invented, using ISO 3166-1 user-assigned country codes and RFC 2606 reserved domains, and every record carries `data_status: fixture`.
+>
+> [`STATUS.md`](STATUS.md) is authoritative and component-by-component. Where it and this file disagree, it is correct.
 
 ---
 
@@ -89,16 +92,26 @@ cat latest.md
 ```
 
 ```markdown
-## 18:40 UTC — 19 July 2026
+# Latest — 19:00 UTC, 19 July 2026
 
-### 1. Major semiconductor export rules revised
-**Status:** Confirmed · **Importance:** 0.93 · **Confidence:** 0.98
+5 event(s) in the active window (72h, extended to 14d for unsettled events).
+Ordered by rank score.
 
-The United States revised export controls affecting advanced semiconductor
-manufacturing equipment. The new rule changes licensing requirements for...
+## 1. Meridia extends export licensing to five-axis machining centres
 
-Sources: 12 independent · First seen: 17:58 UTC · Updated: 18:37 UTC
+**Status:** developing · **Importance:** 0.464 · **Confidence:** 0.9
+
+The revised Meridian controlled-equipment schedule adds five-axis machining
+centres to the categories requiring an export licence, effective 1 August 2026.
+
+Sources: 1 independent · First seen: 18:15 UTC · Updated: 18:45 UTC · Version: 2
 ```
+
+> Every example in this document uses the **synthetic fixture corpus**: invented countries
+> (ISO 3166-1 *user-assigned* codes `XA`, `XB`, `XC`), invented organisations, and RFC 2606
+> reserved `.example` domains. Nothing here can be read as a statement about anything real.
+> Generated Markdown carries a `SYNTHETIC DATA` banner and every record carries
+> `data_status: fixture`.
 
 ### Machine-readable feed
 
@@ -108,19 +121,26 @@ jq '.events[0]' latest.json
 
 ```json
 {
-  "id": "evt_20260719_us_semiconductor_export_rules",
-  "headline": "United States revises advanced semiconductor export controls",
-  "status": "confirmed",
-  "first_seen": "2026-07-19T17:58:12Z",
-  "last_updated": "2026-07-19T18:37:44Z",
-  "importance": 0.93,
-  "confidence": 0.98,
-  "topics": ["technology", "politics", "trade"],
-  "locations": ["United States"],
-  "independent_source_count": 12,
-  "change_type": "modified"
+  "id": "evt_01K0A2Z6RMTH7N4J9W8G5A2E04",
+  "headline": "Meridia extends export licensing to five-axis machining centres",
+  "status": "developing",
+  "first_seen": "2026-07-19T18:15:00Z",
+  "last_updated": "2026-07-19T18:45:00Z",
+  "importance": 0.464,
+  "confidence": 0.9,
+  "topics": ["business", "politics"],
+  "locations": ["XB"],
+  "independent_source_count": 1,
+  "last_change_type": "added",
+  "version": 2,
+  "path": "events/2026/07/19/18/evt_01K0A2Z6RMTH7N4J9W8G5A2E04.json"
 }
 ```
+
+`latest.json` carries a **summary projection** of each event, not the full record. Claims and
+sources live in the event file at `path`. The projection is pinned in
+[`docs/DATA_MODEL.md`](docs/DATA_MODEL.md) and enforced by
+[`schema/latest.schema.json`](schema/latest.schema.json).
 
 ### Git-native diff
 
@@ -167,9 +187,9 @@ Then:
 ```bash
 gitnews latest
 gitnews watch
-gitnews search "semiconductors"
+gitnews search "export licensing"
 gitnews diff --since 30m
-gitnews event evt_20260719_us_semiconductor_export_rules
+gitnews event evt_01K0A2Z6RMTH7N4J9W8G5A2E04
 ```
 
 ### Pull without cloning
@@ -225,7 +245,8 @@ git-news/
 │   └── 2026/
 │       └── 07/
 │           └── 19/
-│               └── evt_20260719_us_semiconductor_export_rules.json
+│               └── 18/
+│                   └── evt_01K0A2Z6RMTH7N4J9W8G5A2E04.json
 │
 ├── updates/
 │   └── 2026/
@@ -289,61 +310,134 @@ Each event is a durable record of a real-world development.
 
 ```json
 {
-  "$schema": "../../../schema/event.schema.json",
-  "id": "evt_20260719_us_semiconductor_export_rules",
-  "version": 7,
-  "headline": "United States revises advanced semiconductor export controls",
-  "summary": "The United States revised export controls affecting...",
-  "status": "confirmed",
-  "visibility": "public",
-
-  "first_seen": "2026-07-19T17:58:12Z",
-  "last_updated": "2026-07-19T18:37:44Z",
-  "published_at": "2026-07-19T18:40:03Z",
-
-  "importance": 0.93,
-  "confidence": 0.98,
-  "freshness": 0.97,
-
-  "topics": ["technology", "politics", "trade"],
-  "entities": [
-    {
-      "id": "geo_us",
-      "name": "United States",
-      "type": "country"
-    }
-  ],
-  "locations": ["US"],
-
   "claims": [
     {
-      "id": "clm_01J3A2YHQ0A1",
-      "text": "Licensing requirements were expanded for specified equipment.",
+      "claim_type": "policy_change",
+      "confidence": 0.96,
+      "core": true,
+      "evidence": [
+        {
+          "quote": "The Meridian Ministry of Trade published a revised controlled-equipment export schedule on Sunday.",
+          "source_id": "src_01K0A2Z6RMTH7N4J9W8G5A2D05",
+          "span_hash": "sha256-16:fcb7430eb6070822",
+          "stance": "supports"
+        },
+        {
+          "source_id": "src_01K0A2Z6RMTH7N4J9W8G5A2D06",
+          "span_hash": "sha256-16:89b8586df94b457c",
+          "stance": "supports"
+        },
+        {
+          "source_id": "src_01K0A2Z6RMTH7N4J9W8G5A2D10",
+          "span_hash": "sha256-16:ec3000ff8470ea80",
+          "stance": "supports"
+        }
+      ],
+      "extractor_version": "claims-0.1.0",
+      "first_seen": "2026-07-19T15:10:00Z",
+      "human_reviewed": false,
+      "id": "clm_01K0A2Z6RMTH7N4J9W8G5A2C04",
+      "last_evaluated": "2026-07-19T17:40:00Z",
+      "ruleset_version": "v1",
       "status": "verified",
-      "confidence": 0.99,
-      "source_ids": ["src_01", "src_02", "src_03"]
+      "text": "The Meridian Ministry of Trade revised its controlled-equipment export schedule."
     }
   ],
-
+  "confidence": 0.934,
+  "data_status": "fixture",
+  "entities": [
+    {
+      "id": "geo-xb",
+      "name": "Meridia",
+      "type": "country"
+    },
+    {
+      "id": "org-meridian-ministry-of-trade",
+      "name": "Meridian Ministry of Trade",
+      "type": "organization"
+    }
+  ],
+  "first_seen": "2026-07-19T15:10:00Z",
+  "headline": "Meridian Ministry of Trade revises export licensing for precision machining equipment",
+  "id": "evt_01K0A2Z6RMTH7N4J9W8G5A2E02",
+  "importance": 0.454,
+  "independent_source_count": 2,
+  "language": "en",
+  "last_change_type": "added",
+  "last_updated": "2026-07-19T18:15:00Z",
+  "locations": [
+    "XB"
+  ],
+  "provenance": {
+    "build_id": "bld_01K0A2Z6RMTH7N4J9W8G5A2G01",
+    "code_version": "0.1.0",
+    "ruleset_version": "v1",
+    "schema_version": "0.1.0"
+  },
+  "published_at": "2026-07-19T19:00:00Z",
+  "schema_version": "0.1.0",
+  "slug": "meridia-export-licensing-revision",
   "sources": [
     {
-      "id": "src_01",
-      "publisher": "Example News Service",
-      "url": "https://example.com/report",
-      "published_at": "2026-07-19T17:55:00Z",
+      "content_hash": "sha256:5f86e19e2d1107eb945d0a07cb65901d7f585c8dc6b5a6845c37334728584f42",
+      "id": "src_01K0A2Z6RMTH7N4J9W8G5A2D05",
+      "independence_group": "meridian-wire-service",
+      "language": "en",
+      "published_at": "2026-07-19T15:02:00Z",
+      "publisher_id": "pub_01K0A2Z6RMTH7N4J9W8G5A2M6V",
+      "publisher_name": "Meridian Wire Service",
+      "reliability_tier": "A",
+      "retrieved_at": "2026-07-19T15:09:40Z",
       "source_type": "primary_reporting",
-      "independence_group": "example-news-service",
-      "supports": ["clm_01J3A2YHQ0A1"]
+      "title": "Meridia revises export licensing for precision machining equipment",
+      "url": "https://mws.example/wire/2026/07/19/meridia-export-licensing"
+    },
+    {
+      "content_hash": "sha256:21fdd19424d6826a44adaaaa7057fbb564bd1a1be0e857472b72f353fa334c38",
+      "id": "src_01K0A2Z6RMTH7N4J9W8G5A2D06",
+      "independence_group": "meridian-wire-service",
+      "language": "en",
+      "published_at": "2026-07-19T16:20:00Z",
+      "publisher_id": "pub_01K0A2Z6RMTH7N4J9W8G5A2P04",
+      "publisher_name": "Continental News Syndicate",
+      "reliability_tier": "B",
+      "retrieved_at": "2026-07-19T16:31:07Z",
+      "source_type": "secondary_reporting",
+      "title": "Meridia revises export licensing for precision machining equipment",
+      "url": "https://cns.example/world/2026/07/19/meridia-export-licensing"
+    },
+    {
+      "content_hash": "sha256:9cc986f35acbb0141fb8ac3c977212736486347bb84987e3816da3825e4edd57",
+      "id": "src_01K0A2Z6RMTH7N4J9W8G5A2D10",
+      "independence_group": "kestrel-chronicle",
+      "language": "en",
+      "published_at": "2026-07-19T17:24:00Z",
+      "publisher_id": "pub_01K0A2Z6RMTH7N4J9W8G5A2P03",
+      "publisher_name": "The Kestrel Chronicle",
+      "reliability_tier": "B",
+      "retrieved_at": "2026-07-19T17:35:29Z",
+      "source_type": "primary_reporting",
+      "title": "Kestrel transhipment operators weigh Meridian licensing changes",
+      "url": "https://kc.example/2026/07/19/kestrel-transhipment-meridian-licensing"
     }
   ],
-
-  "independent_source_count": 12,
-  "language": "en",
-  "change_type": "modified",
+  "status": "confirmed",
+  "summary": "The Meridian Ministry of Trade published a revised controlled-equipment export schedule covering 51 equipment categories, expanding licensing requirements for precision machining equipment from 1 August 2026. Kestrel Islands transhipment operators expect additional documentation.",
+  "superseded_by": null,
   "supersedes": null,
-  "retracted": false
+  "topics": [
+    "business",
+    "politics"
+  ],
+  "version": 4
 }
 ```
+
+This is a real record produced by the pipeline from the synthetic fixture corpus — it is
+byte-for-byte a file the publisher emits, and it validates against
+[`event.schema.json`](schema/event.schema.json). Note `independent_source_count: 2` against three
+sources: two of them share the `meridian-wire-service` independence group, so they corroborate
+once, not twice. That is the whole of the source-independence argument, visible in one field.
 
 The canonical schema lives in [`schema/event.schema.json`](schema/event.schema.json).
 
@@ -500,7 +594,7 @@ Topic rankings use separate weighting profiles. A development can rank highly in
 Every ranked event includes a score breakdown:
 
 ```bash
-gitnews explain-rank evt_20260719_us_semiconductor_export_rules
+gitnews explain-rank evt_01K0A2Z6RMTH7N4J9W8G5A2E04
 ```
 
 ```text
@@ -537,7 +631,7 @@ Payload:
 
 ```json
 {
-  "id": "upd_01J3A38NG6A6",
+  "id": "upd_01K0A2Z6RMTH7N4J9W8G5A2U08",
   "published_at": "2026-07-19T18:40:03Z",
   "commit": "8d6a3b2c80f72c6b",
   "events": {
@@ -571,9 +665,9 @@ Example:
 
 ```text
 event: event.modified
-id: upd_01J3A38NG6A6
+id: upd_01K0A2Z6RMTH7N4J9W8G5A2U08
 
-data: {"event_id":"evt_20260719_us_semiconductor_export_rules","version":7}
+data: {"event_id":"evt_01K0A2Z6RMTH7N4J9W8G5A2E04","version":7}
 ```
 
 For high-volume applications, use the JSONL update feed or mirror the repository.
@@ -605,7 +699,7 @@ gitnews corrections --since 24h
 
 ```bash
 gitnews search \
-  --entity "OpenAI" \
+  --entity "Aurelian Dynamics" \
   --since 7d \
   --format json
 ```
@@ -614,7 +708,7 @@ gitnews search \
 
 ```bash
 git log -p -- \
-  events/2026/07/19/evt_20260719_us_semiconductor_export_rules.json
+  events/2026/07/19/evt_01K0A2Z6RMTH7N4J9W8G5A2E04.json
 ```
 
 ### Compare two historical states
@@ -874,8 +968,8 @@ gitnews source propose \
 
 ```bash
 gitnews correction propose \
-  --event evt_20260719_us_semiconductor_export_rules \
-  --claim clm_01J3A2YHQ0A1 \
+  --event evt_01K0A2Z6RMTH7N4J9W8G5A2E04 \
+  --claim clm_01K0A2Z6RMTH7N4J9W8G5A2C04 \
   --reason "The effective date is August 1, not July 31." \
   --source https://example.gov/final-rule
 ```
@@ -950,7 +1044,9 @@ Git provides an existing global protocol for synchronization, integrity, mirrori
 
 ### Can I use the data commercially?
 
-Yes, subject to the repository license and any separately identified source restrictions. Attribution and source-link preservation are required.
+Not without separate permission. The published data is licensed under [CC BY-NC 4.0](LICENSE-DATA): non-commercial use is free, requires attribution, and requires preserving source links. Individual records may carry additional source restrictions.
+
+The **code and schemas** are separate. They are licensed under [Apache 2.0](LICENSE-CODE) and may be used commercially, including to build clients, parsers, and SDKs against the public feed. See [`LICENSE`](LICENSE) for the full split.
 
 ### Can I run my own ranking?
 
@@ -972,11 +1068,13 @@ It records claims, evidence, contradictions, confidence, and status under a publ
 
 ## License
 
-Code is licensed under the [Apache License 2.0](LICENSE-CODE).
+Code and schemas are licensed under the [Apache License 2.0](LICENSE-CODE). Build on them freely, including commercially — the schemas are the interface, and restricting an interface would prevent anyone from writing a client for a public feed.
 
-Original GIT News data and summaries are licensed under [CC BY 4.0](LICENSE-DATA), except where individual records identify additional source restrictions.
+Original GIT News data and summaries are licensed under [CC BY-NC 4.0](LICENSE-DATA), except where individual records identify additional source restrictions. Non-commercial use is free and requires attribution; commercial use of the published data requires separate permission.
 
-Trademarks and third-party source material remain the property of their respective owners.
+Trademarks and third-party source material remain the property of their respective owners. Neither license extends to publisher content referenced in the ledger.
+
+See [`LICENSE`](LICENSE) for exactly which paths fall under which terms.
 
 ---
 

@@ -1,0 +1,182 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "latest.schema.json",
+  "title": "GIT News active feed",
+  "description": "latest.json -- the rolling active window, regenerated wholesale on every build. Also the schema for latest.jsonl, whose lines are the same EventSummary objects in the same order (BUILD_PLAN 2.9).\n\nEvents appear here as summaries, not in full. The README shows this projection (lines 109-123) without ever defining it; it is defined here as EventSummary, with exactly the fields pinned in BUILD_PLAN 2.9 and no others. Full claims[] and sources[] live only in event files, so the active feed stays small enough to fetch on every poll -- which is the access pattern the whole product assumes.\n\nSort order, which JSON Schema cannot express: rank_score descending, then last_updated descending, then id ascending. Total and deterministic, so two builds from the same store emit the same bytes (guide 16.2).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "build_id",
+    "counts",
+    "data_status",
+    "events",
+    "generated_at",
+    "schema_version",
+    "window"
+  ],
+  "properties": {
+    "schema_version": { "$ref": "common.defs.json#/$defs/SchemaVersion" },
+
+    "generated_at": {
+      "description": "The build time, supplied as an input to the publisher. Never read from the clock (BUILD_PLAN 2.3).",
+      "$ref": "common.defs.json#/$defs/Timestamp"
+    },
+
+    "build_id": { "$ref": "common.defs.json#/$defs/BuildId" },
+
+    "data_status": { "$ref": "common.defs.json#/$defs/DataStatus" },
+
+    "window": {
+      "title": "ActiveWindow",
+      "description": "The membership rule that produced events[], published alongside the result so a consumer can tell an empty feed from a narrow window. Thresholds are values rather than constants because self-hosted deployments legitimately run different windows (README line 753); the published GIT News policy is 72 hours, extended to 14 days for developing and disputed events (BUILD_PLAN 2.9). The extension exists because a slow-moving disputed event is exactly the thing a reader most needs to still be able to see.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["extended_days", "extended_statuses", "from", "recent_hours", "to"],
+      "properties": {
+        "recent_hours": {
+          "description": "An event is active if last_updated falls within this many hours of `to`. Published policy: 72.",
+          "type": "integer",
+          "minimum": 1
+        },
+        "extended_days": {
+          "description": "Events in extended_statuses stay active this many days instead. Published policy: 14.",
+          "type": "integer",
+          "minimum": 1
+        },
+        "extended_statuses": {
+          "description": "Statuses granted the extended window. Published policy: developing, disputed. Sorted as declared in EventStatus.",
+          "type": "array",
+          "items": { "$ref": "common.defs.json#/$defs/EventStatus" },
+          "uniqueItems": true
+        },
+        "from": {
+          "description": "Earliest last_updated in the window: `to` minus extended_days, the widest boundary any event could satisfy.",
+          "$ref": "common.defs.json#/$defs/Timestamp"
+        },
+        "to": {
+          "description": "The window's upper bound; equals generated_at.",
+          "$ref": "common.defs.json#/$defs/Timestamp"
+        }
+      }
+    },
+
+    "counts": {
+      "title": "FeedCounts",
+      "description": "Breakdown of what is in the window. Every status and every topic key is present even at zero, for the same reason the update manifest carries all its arrays: a shape that depends on content turns a value change into a line insertion in the diff, and diff legibility is the product.\n\nBUILD_PLAN 2.9 pins latest.json's top-level keys but not the interior of counts; this breakdown by status and topic is decided here as the projection that answers the two questions a consumer actually asks of a feed summary -- how settled is it, and what is it about. by_topic sums to more than `events` because events carry multiple topics.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["by_status", "by_topic", "events"],
+      "properties": {
+        "events": {
+          "description": "Length of events[].",
+          "$ref": "common.defs.json#/$defs/Count"
+        },
+        "by_status": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "confirmed",
+            "developing",
+            "dismissed",
+            "disputed",
+            "resolved",
+            "retracted",
+            "signal"
+          ],
+          "properties": {
+            "confirmed": { "$ref": "common.defs.json#/$defs/Count" },
+            "developing": { "$ref": "common.defs.json#/$defs/Count" },
+            "dismissed": { "$ref": "common.defs.json#/$defs/Count" },
+            "disputed": { "$ref": "common.defs.json#/$defs/Count" },
+            "resolved": { "$ref": "common.defs.json#/$defs/Count" },
+            "retracted": { "$ref": "common.defs.json#/$defs/Count" },
+            "signal": { "$ref": "common.defs.json#/$defs/Count" }
+          }
+        },
+        "by_topic": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "business",
+            "climate",
+            "health",
+            "politics",
+            "science",
+            "security",
+            "technology",
+            "world"
+          ],
+          "properties": {
+            "business": { "$ref": "common.defs.json#/$defs/Count" },
+            "climate": { "$ref": "common.defs.json#/$defs/Count" },
+            "health": { "$ref": "common.defs.json#/$defs/Count" },
+            "politics": { "$ref": "common.defs.json#/$defs/Count" },
+            "science": { "$ref": "common.defs.json#/$defs/Count" },
+            "security": { "$ref": "common.defs.json#/$defs/Count" },
+            "technology": { "$ref": "common.defs.json#/$defs/Count" },
+            "world": { "$ref": "common.defs.json#/$defs/Count" }
+          }
+        }
+      }
+    },
+
+    "events": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/EventSummary" },
+      "uniqueItems": true
+    }
+  },
+
+  "$defs": {
+    "EventSummary": {
+      "title": "EventSummary",
+      "description": "The pinned event projection (BUILD_PLAN 2.9) -- exactly fourteen fields, all required, no others. Fixed shape because latest.jsonl is a line-oriented stream: a consumer parsing one line at a time cannot handle optional keys without branching on every field, and a shape that varies per record defeats the format.\n\nWhat is absent is as deliberate as what is present. No claims[] or sources[]: those are the bulk of an event and the reason to fetch its file. No freshness: it decays with wall-clock time and lives in rankings (ADR-0006). `path` is here so a consumer can go from summary to full record without reconstructing a partition scheme.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "confidence",
+        "first_seen",
+        "headline",
+        "id",
+        "importance",
+        "independent_source_count",
+        "last_change_type",
+        "last_updated",
+        "locations",
+        "path",
+        "status",
+        "summary",
+        "topics",
+        "version"
+      ],
+      "properties": {
+        "id": { "$ref": "common.defs.json#/$defs/EventId" },
+        "version": { "$ref": "common.defs.json#/$defs/Version" },
+        "headline": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "summary": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "status": { "$ref": "common.defs.json#/$defs/EventStatus" },
+        "first_seen": { "$ref": "common.defs.json#/$defs/Timestamp" },
+        "last_updated": { "$ref": "common.defs.json#/$defs/Timestamp" },
+        "importance": { "$ref": "common.defs.json#/$defs/Score" },
+        "confidence": { "$ref": "common.defs.json#/$defs/Score" },
+        "topics": {
+          "type": "array",
+          "items": { "$ref": "common.defs.json#/$defs/Topic" },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "locations": {
+          "type": "array",
+          "items": { "$ref": "common.defs.json#/$defs/Iso3166" },
+          "uniqueItems": true
+        },
+        "independent_source_count": { "$ref": "common.defs.json#/$defs/Count" },
+        "last_change_type": {
+          "description": "Required in the summary although optional on the event: every event in the feed got there through some transition, and a consumer filtering the feed by change type must not have to treat a missing key as a category.",
+          "$ref": "common.defs.json#/$defs/ChangeType"
+        },
+        "path": { "$ref": "common.defs.json#/$defs/EventPath" }
+      }
+    }
+  }
+}

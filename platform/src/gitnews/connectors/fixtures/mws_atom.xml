@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Synthetic fixture. Meridian Wire Service does not exist; mws.example is an RFC 2606
+  reserved domain and cannot resolve. See docs/SOURCES.md section 9.
+
+  Exercises: Atom, RFC 3339 dates with a non-UTC offset, xml:base with relative hrefs,
+  rel="self" that must NOT be chosen as the document link, an author/name subelement,
+  and an entry carrying <content> instead of <summary>.
+
+  The first entry is deliberately near-identical in wording to the first item of
+  vpb_rss20.xml: it is the syndicated pair the near-duplicate tests group together.
+-->
+<feed xmlns="http://www.w3.org/2005/Atom" xml:base="https://mws.example/wire/" xml:lang="en">
+  <title>Meridian Wire Service — Regional</title>
+  <link rel="self" href="https://mws.example/wire/atom.xml"/>
+  <updated>2026-07-18T12:00:00Z</updated>
+  <id>tag:mws.example,2026:wire</id>
+
+  <entry>
+    <id>tag:mws.example,2026:wire:8841</id>
+    <title>Valdenian Geological Institute reports magnitude 5.4 near Aldermoor</title>
+    <link rel="self" href="atom.xml"/>
+    <link rel="alternate" href="2026/07/18/aldermoor-seismic-event"/>
+    <published>2026-07-18T11:52:00+02:00</published>
+    <updated>2026-07-18T11:55:00+02:00</updated>
+    <author><name>Meridian Wire Service</name></author>
+    <summary>The Valdenian Geological Institute recorded a magnitude 5.4 event 40 km north of Aldermoor at 09:04 local time.</summary>
+  </entry>
+
+  <entry>
+    <id>tag:mws.example,2026:wire:8842</id>
+    <title>Northwind Semiconductor confirms Meridia fabrication expansion</title>
+    <link href="2026/07/18/northwind-fabrication-expansion"/>
+    <published>2026-07-18T06:20:00Z</published>
+    <content type="html">&lt;p&gt;Northwind Semiconductor said the expansion would proceed under the existing Meridian Ministry of Trade licence.&lt;/p&gt;</content>
+  </entry>
+
+  <entry>
+    <id>tag:mws.example,2026:wire:8843</id>
+    <title>Aurelian Dynamics files updated Kestrel Islands port tender</title>
+    <link rel="alternate" href="https://mws.example/wire/2026/07/17/aurelian-port-tender"/>
+    <updated>2026-07-17T22:05:00-04:00</updated>
+    <summary>The tender covers berth reconstruction scheduled across two seasons.</summary>
+  </entry>
+</feed>

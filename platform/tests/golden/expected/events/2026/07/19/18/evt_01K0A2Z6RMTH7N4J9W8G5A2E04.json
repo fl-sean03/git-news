@@ -1,0 +1,145 @@
+{
+  "$schema": "../../../../../schema/event.schema.json",
+  "claims": [
+    {
+      "claim_type": "policy_change",
+      "confidence": 0.9,
+      "core": true,
+      "evidence": [
+        {
+          "source_id": "src_01K0A2Z6RMTH7N4J9W8G5A2D05",
+          "span_hash": "sha256-16:89b8586df94b457c",
+          "stance": "supports"
+        },
+        {
+          "quote": "The revised controlled-equipment schedule covers 51 equipment categories, including five-axis machining centres.",
+          "source_id": "src_01K0A2Z6RMTH7N4J9W8G5A2D07",
+          "span_hash": "sha256-16:1a6c68a4f01c6bfa",
+          "stance": "supports"
+        }
+      ],
+      "extractor_version": "claims-0.1.0",
+      "first_seen": "2026-07-19T18:15:00Z",
+      "human_reviewed": false,
+      "id": "clm_01K0A2Z6RMTH7N4J9W8G5A2C08",
+      "last_evaluated": "2026-07-19T18:15:00Z",
+      "ruleset_version": "v1",
+      "status": "corroborated",
+      "text": "The revised schedule adds five-axis machining centres to the licensed categories."
+    },
+    {
+      "claim_type": "date",
+      "confidence": 0.66,
+      "core": false,
+      "evidence": [
+        {
+          "source_id": "src_01K0A2Z6RMTH7N4J9W8G5A2D07",
+          "span_hash": "sha256-16:e06215b9eff2c4e3",
+          "stance": "supports"
+        }
+      ],
+      "extractor_version": "claims-0.1.0",
+      "first_seen": "2026-07-19T18:15:00Z",
+      "human_reviewed": false,
+      "id": "clm_01K0A2Z6RMTH7N4J9W8G5A2C10",
+      "last_evaluated": "2026-07-19T18:15:00Z",
+      "ruleset_version": "v1",
+      "status": "proposed",
+      "text": "The revised schedule takes effect on 1 August 2026."
+    }
+  ],
+  "confidence": 0.9,
+  "data_status": "fixture",
+  "entities": [
+    {
+      "id": "geo-xb",
+      "name": "Meridia",
+      "type": "country"
+    },
+    {
+      "id": "org-meridian-ministry-of-trade",
+      "name": "Meridian Ministry of Trade",
+      "type": "organization"
+    },
+    {
+      "id": "org-northwind-semiconductor",
+      "name": "Northwind Semiconductor",
+      "type": "organization"
+    }
+  ],
+  "first_seen": "2026-07-19T18:15:00Z",
+  "headline": "Meridia extends export licensing to five-axis machining centres",
+  "id": "evt_01K0A2Z6RMTH7N4J9W8G5A2E04",
+  "importance": 0.464,
+  "independent_source_count": 1,
+  "language": "en",
+  "last_change_type": "added",
+  "last_updated": "2026-07-19T18:45:00Z",
+  "locations": [
+    "XB"
+  ],
+  "merged_from": [],
+  "provenance": {
+    "build_id": "bld_01K0A2Z6RMTH7N4J9W8G5A2G01",
+    "code_version": "0.1.0",
+    "ruleset_version": "v1",
+    "schema_version": "0.1.0"
+  },
+  "published_at": "2026-07-19T19:00:00Z",
+  "ranking_hints": {
+    "affected_population": 0.24,
+    "duplication_ratio": 0.0,
+    "economic_consequence": 0.7,
+    "escalation_potential": 0.26,
+    "geographic_scope": 0.38,
+    "institutional_consequence": 0.6,
+    "irreversibility": 0.4,
+    "novelty": 0.5,
+    "persistence": 0.85,
+    "policy_significance": 0.76,
+    "scientific_significance": 0.1,
+    "security_consequence": 0.44
+  },
+  "schema_version": "0.1.0",
+  "slug": "meridia-five-axis-machining-centre-licensing",
+  "sources": [
+    {
+      "content_hash": "sha256:5f86e19e2d1107eb945d0a07cb65901d7f585c8dc6b5a6845c37334728584f42",
+      "id": "src_01K0A2Z6RMTH7N4J9W8G5A2D05",
+      "independence_group": "meridian-wire-service",
+      "language": "en",
+      "published_at": "2026-07-19T15:02:00Z",
+      "publisher_id": "pub_01K0A2Z6RMTH7N4J9W8G5A2M6V",
+      "publisher_name": "Meridian Wire Service",
+      "reliability_tier": "A",
+      "retrieved_at": "2026-07-19T15:09:40Z",
+      "source_type": "primary_reporting",
+      "title": "Meridia revises export licensing for precision machining equipment",
+      "url": "https://mws.example/wire/2026/07/19/meridia-export-licensing"
+    },
+    {
+      "content_hash": "sha256:45f2faa9e57e93cf25d07b2629cfa9d807127d3a122fa1904208d5295e996866",
+      "id": "src_01K0A2Z6RMTH7N4J9W8G5A2D07",
+      "independence_group": "meridian-wire-service",
+      "language": "en",
+      "published_at": "2026-07-19T16:26:00Z",
+      "publisher_id": "pub_01K0A2Z6RMTH7N4J9W8G5A2M6V",
+      "publisher_name": "Meridian Wire Service",
+      "reliability_tier": "A",
+      "retrieved_at": "2026-07-19T16:33:52Z",
+      "source_type": "press_release",
+      "title": "Ministry of Trade notice: revised controlled-equipment schedule",
+      "url": "https://mws.example/wire/2026/07/19/ministry-controlled-equipment-schedule"
+    }
+  ],
+  "split_into": [],
+  "status": "developing",
+  "summary": "The revised Meridian controlled-equipment schedule adds five-axis machining centres to the categories requiring an export licence, effective 1 August 2026.",
+  "superseded_by": null,
+  "supersedes": null,
+  "topics": [
+    "business",
+    "politics"
+  ],
+  "version": 3
+}

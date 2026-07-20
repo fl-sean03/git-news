@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "webhook.schema.json",
+  "title": "GIT News webhook payload",
+  "description": "The body delivered to a webhook subscriber (README lines 536-552, guide 20.3). Signed with HMAC-SHA256; delivery is retried with exponential backoff.\n\nDeliberately a notification, not a data transfer. It says what changed and where the manifest is; it does not carry the events. A webhook body is the least trustworthy path the data takes -- replayable, spoofable before signature verification, and delivered out of order -- so the repository stays the source of truth and this payload is a pointer into it. A subscriber that acts on the body alone is holding it wrong; one that fetches manifest_url gets the same bytes everyone else got.\n\nUnlike the on-disk manifest, `events` carries only its non-zero buckets, matching the README's published example. The stable-shape argument that requires all eleven arrays in update.schema.json is about diff legibility, and a signed wire body is not diffed.\n\nEvery field here is inside the signed body. `retry_count` in particular is signed rather than sent as a header so that a replay cannot be relabelled as a first attempt.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "build_id",
+    "commit",
+    "events",
+    "id",
+    "manifest_url",
+    "published_at",
+    "retry_count",
+    "schema_version",
+    "signature_alg",
+    "topics"
+  ],
+  "properties": {
+    "id": {
+      "description": "The update this delivery announces. Shared with the manifest, so a consumer can deduplicate redeliveries and 'replay missed updates by commit or update ID' (README line 554).",
+      "$ref": "common.defs.json#/$defs/UpdateId"
+    },
+
+    "published_at": { "$ref": "common.defs.json#/$defs/Timestamp" },
+
+    "commit": {
+      "description": "The commit containing this update. Non-null here, unlike on the manifest: the webhook fires after the commit exists, and a subscriber's whole purpose is to fetch at a known revision.",
+      "$ref": "common.defs.json#/$defs/CommitSha"
+    },
+
+    "build_id": { "$ref": "common.defs.json#/$defs/BuildId" },
+
+    "schema_version": { "$ref": "common.defs.json#/$defs/SchemaVersion" },
+
+    "events": {
+      "description": "Change counts, non-zero buckets only. Absent key means zero.",
+      "$ref": "common.defs.json#/$defs/ChangeCountsSparse"
+    },
+
+    "topics": {
+      "description": "Topics touched by this update, so a subscriber can discard a delivery without fetching anything. May be empty when an update touched no topic-bearing event. Sorted as declared in Topic.",
+      "type": "array",
+      "items": { "$ref": "common.defs.json#/$defs/Topic" },
+      "uniqueItems": true
+    },
+
+    "manifest_url": {
+      "description": "Where to fetch the full manifest. Either repository-relative ('/updates/2026/07/19/1840.jsonl', as in the README) or absolute, because a self-hosted relay publishing from a private repository has no meaningful repository-relative path (README line 753).",
+      "type": "string",
+      "pattern": "^(https?://[^\\s]+|/[^\\s]*)$",
+      "minLength": 1,
+      "maxLength": 2048
+    },
+
+    "event_id": {
+      "description": "Optional. Present only on per-event deliveries, where a subscription is narrow enough that fanning out one delivery per event is cheaper for the subscriber than one batch it has to filter. Absent on batch deliveries.",
+      "$ref": "common.defs.json#/$defs/EventId"
+    },
+
+    "event_version": {
+      "description": "Optional, and meaningful only alongside event_id. Lets a subscriber detect that it already processed this revision -- deliveries are at-least-once, so idempotency is the subscriber's problem and this is the key it needs to solve it.",
+      "$ref": "common.defs.json#/$defs/Version"
+    },
+
+    "retry_count": {
+      "description": "0 on first delivery, incrementing per retry. Signed, so a subscriber can tell a genuine retry from a replayed first attempt, and can distinguish 'the relay is struggling' from 'this is new'.",
+      "type": "integer",
+      "minimum": 0
+    },
+
+    "signature_alg": {
+      "description": "Names the algorithm the X-GitNews-Signature header was computed with, inside the signed body. A const rather than an enum: algorithm agility negotiated in an unauthenticated field is a downgrade attack, so adding an algorithm is a schema version bump and a deliberate governance act (guide 8.6).",
+      "const": "hmac-sha256"
+    },
+
+    "data_status": {
+      "description": "Optional, because the README's published payload does not carry it and consumers are built against that shape. Emitted by every GIT News build regardless (BUILD_PLAN 2.10), so a subscriber can refuse fixture deliveries -- which matters most here, since a webhook is the one artifact that reaches a consumer without them cloning a repository whose STATUS.md would have told them.",
+      "$ref": "common.defs.json#/$defs/DataStatus"
+    }
+  }
+}

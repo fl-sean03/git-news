@@ -12,3 +12,23 @@ venv/
 *.log
 .cache/
 tmp/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Generated ledger artifacts must never be committed from a local run.
+# The live feed is published by the publisher into its own target; synthetic
+# fixture output stays under platform/tests/golden/. See ADR-0011.
+/latest.md
+/latest.json
+/latest.jsonl
+/events/
+/updates/
+/rankings/
+/digests/
+/feeds/
+/corrections/
+/archives/

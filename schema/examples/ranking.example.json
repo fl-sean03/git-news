@@ -1,0 +1,47 @@
+{
+  "build_id": "bld_01K0A2Z6RMTH7N4J9W8G5A2M8X",
+  "data_status": "fixture",
+  "entries": [
+    {
+      "components": {
+        "affected_population": 0.081,
+        "confidence_penalty": -0.006,
+        "duplication_penalty": -0.01,
+        "economic_consequence": 0.042,
+        "escalation_potential": 0.02,
+        "geographic_scope": 0.043,
+        "institutional_consequence": 0.066,
+        "irreversibility": 0.056,
+        "novelty": 0.048,
+        "persistence": 0.03,
+        "policy_significance": 0.03,
+        "scientific_significance": 0.063,
+        "security_consequence": 0.02
+      },
+      "confidence": 0.94,
+      "event_id": "evt_01K0A2Z6RMTH7N4J9W8G5A2M1P",
+      "freshness": 0.993,
+      "headline": "Valdenian Geological Institute reports magnitude 6.4 earthquake in the Kestrel Basin",
+      "importance": 0.483,
+      "path": "events/2026/07/19/17/evt_01K0A2Z6RMTH7N4J9W8G5A2M1P.json",
+      "rank": 1,
+      "rank_score": 0.482
+    }
+  ],
+  "generated_at": "2026-07-19T19:00:00Z",
+  "profile": "global",
+  "schema_version": "0.1.0",
+  "weights": {
+    "affected_population": 0.13,
+    "economic_consequence": 0.12,
+    "escalation_potential": 0.08,
+    "geographic_scope": 0.09,
+    "institutional_consequence": 0.12,
+    "irreversibility": 0.08,
+    "novelty": 0.06,
+    "persistence": 0.05,
+    "policy_significance": 0.1,
+    "scientific_significance": 0.07,
+    "security_consequence": 0.1
+  }
+}

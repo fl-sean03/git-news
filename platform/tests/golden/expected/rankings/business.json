@@ -1,0 +1,72 @@
+{
+  "build_id": "bld_01K0A2Z6RMTH7N4J9W8G5A2G01",
+  "data_status": "fixture",
+  "entries": [
+    {
+      "components": {
+        "affected_population": 0.024,
+        "confidence_penalty": -0.01,
+        "duplication_penalty": 0.0,
+        "economic_consequence": 0.182,
+        "escalation_potential": 0.01,
+        "geographic_scope": 0.027,
+        "institutional_consequence": 0.078,
+        "irreversibility": 0.028,
+        "novelty": 0.03,
+        "persistence": 0.068,
+        "policy_significance": 0.084,
+        "scientific_significance": 0.005,
+        "security_consequence": 0.013
+      },
+      "confidence": 0.9,
+      "event_id": "evt_01K0A2Z6RMTH7N4J9W8G5A2E04",
+      "freshness": 0.995,
+      "headline": "Meridia extends export licensing to five-axis machining centres",
+      "importance": 0.539,
+      "path": "events/2026/07/19/18/evt_01K0A2Z6RMTH7N4J9W8G5A2E04.json",
+      "rank": 1,
+      "rank_score": 0.538
+    },
+    {
+      "components": {
+        "affected_population": 0.028,
+        "confidence_penalty": -0.007,
+        "duplication_penalty": -0.02,
+        "economic_consequence": 0.192,
+        "escalation_potential": 0.012,
+        "geographic_scope": 0.029,
+        "institutional_consequence": 0.086,
+        "irreversibility": 0.024,
+        "novelty": 0.035,
+        "persistence": 0.037,
+        "policy_significance": 0.088,
+        "scientific_significance": 0.006,
+        "security_consequence": 0.012
+      },
+      "confidence": 0.934,
+      "event_id": "evt_01K0A2Z6RMTH7N4J9W8G5A2E02",
+      "freshness": 0.986,
+      "headline": "Meridian Ministry of Trade revises export licensing for precision machining equipment",
+      "importance": 0.523,
+      "path": "events/2026/07/19/15/evt_01K0A2Z6RMTH7N4J9W8G5A2E02.json",
+      "rank": 2,
+      "rank_score": 0.52
+    }
+  ],
+  "generated_at": "2026-07-19T19:00:00Z",
+  "profile": "business",
+  "schema_version": "0.1.0",
+  "weights": {
+    "affected_population": 0.1,
+    "economic_consequence": 0.26,
+    "escalation_potential": 0.04,
+    "geographic_scope": 0.07,
+    "institutional_consequence": 0.13,
+    "irreversibility": 0.07,
+    "novelty": 0.06,
+    "persistence": 0.08,
+    "policy_significance": 0.11,
+    "scientific_significance": 0.05,
+    "security_consequence": 0.03
+  }
+}

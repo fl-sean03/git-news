@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  HOSTILE SAMPLE. Synthetic. Openwire Aggregator does not exist; openwire.example is an
+  RFC 2606 reserved domain and cannot resolve.
+
+  This is the external-entity attack (XXE). A parser that resolves external entities would
+  read the local file named below and place its contents into the feed's <description>,
+  where it would flow onward into an event summary, turning the ingester into a file-read
+  primitive, and into an SSRF primitive when the SYSTEM identifier is an internal URL
+  instead of a path.
+
+  The referenced path is /nonexistent/gitnews-xxe-probe rather than /etc/passwd: if this
+  ever DOES get resolved by some future parser, the failure should be a missing file rather
+  than a real credential file landing in a public artifact.
+
+  Expected outcome: gitnews.connectors.rss.parse_feed raises HostileFeedError.
+-->
+<!DOCTYPE rss [
+  <!ENTITY leak SYSTEM "file:///nonexistent/gitnews-xxe-probe">
+]>
+<rss version="2.0">
+  <channel>
+    <title>Openwire Aggregator</title>
+    <link>https://openwire.example/</link>
+    <description>&leak;</description>
+    <item>
+      <title>Aggregated: Kestrel Port Authority berth assessment</title>
+      <link>https://openwire.example/2026/07/18/kestrel-berth</link>
+      <pubDate>Sat, 18 Jul 2026 10:30:00 GMT</pubDate>
+      <description>&leak;</description>
+    </item>
+  </channel>
+</rss>

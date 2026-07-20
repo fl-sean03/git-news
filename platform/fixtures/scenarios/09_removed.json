@@ -1,0 +1,18 @@
+{
+  "build_id": "bld_01K0A2Z6RMTH7N4J9W8G5A2B09",
+  "corrections": [],
+  "data_status": "fixture",
+  "events": [],
+  "expected_change_types": {},
+  "name": "removed",
+  "published_at": "2026-07-22T19:00:00Z",
+  "removed": [
+    "evt_01K0A2Z6RMTH7N4J9W8G5A2E01",
+    "evt_01K0A2Z6RMTH7N4J9W8G5A2E02",
+    "evt_01K0A2Z6RMTH7N4J9W8G5A2E03",
+    "evt_01K0A2Z6RMTH7N4J9W8G5A2E05"
+  ],
+  "schema_version": "0.1.0",
+  "step": 9,
+  "summary": "Three days later the four settled events have aged past the 72-hour window and stop being listed. No event file is rewritten: removal is a property of the window, not of the event. The one developing event stays, under the 14-day extension."
+}

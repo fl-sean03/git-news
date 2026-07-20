@@ -1,0 +1,298 @@
+{
+  "build_id": "bld_01K0A2Z6RMTH7N4J9W8G5A2B02",
+  "corrections": [],
+  "data_status": "fixture",
+  "events": [
+    {
+      "claims": [
+        {
+          "claim_type": "occurrence",
+          "confidence": 0.72,
+          "core": true,
+          "evidence": [
+            {
+              "quote": "The Valdenian Geological Institute said it recorded an offshore earthquake west of the Kestrel Basin shortly before 13:40 UTC.",
+              "source_id": "src_01K0A2Z6RMTH7N4J9W8G5A2D01",
+              "span_hash": "sha256-16:385be261fc5584a2",
+              "stance": "supports"
+            },
+            {
+              "source_id": "src_01K0A2Z6RMTH7N4J9W8G5A2D09",
+              "span_hash": "sha256-16:9f3786183cdb4afb",
+              "stance": "supports"
+            }
+          ],
+          "extractor_version": "claims-0.1.0",
+          "first_seen": "2026-07-19T14:05:00Z",
+          "human_reviewed": false,
+          "id": "clm_01K0A2Z6RMTH7N4J9W8G5A2C01",
+          "last_evaluated": "2026-07-19T15:10:00Z",
+          "ruleset_version": "v1",
+          "status": "corroborated",
+          "text": "The Valdenian Geological Institute recorded an offshore earthquake west of the Kestrel Basin."
+        },
+        {
+          "claim_type": "quantity",
+          "confidence": 0.68,
+          "core": true,
+          "evidence": [
+            {
+              "source_id": "src_01K0A2Z6RMTH7N4J9W8G5A2D09",
+              "span_hash": "sha256-16:9f3786183cdb4afb",
+              "stance": "supports"
+            }
+          ],
+          "extractor_version": "claims-0.1.0",
+          "first_seen": "2026-07-19T15:10:00Z",
+          "human_reviewed": false,
+          "id": "clm_01K0A2Z6RMTH7N4J9W8G5A2C02",
+          "last_evaluated": "2026-07-19T15:10:00Z",
+          "ruleset_version": "v1",
+          "status": "proposed",
+          "text": "The institute placed the offshore earthquake at magnitude 6.4."
+        }
+      ],
+      "confidence": 0.694,
+      "data_status": "fixture",
+      "entities": [
+        {
+          "id": "geo-xa",
+          "name": "Valdenia",
+          "type": "country"
+        },
+        {
+          "id": "geo-xc",
+          "name": "Kestrel Islands",
+          "type": "country"
+        },
+        {
+          "id": "org-kestrel-port-authority",
+          "name": "Kestrel Port Authority",
+          "type": "organization"
+        },
+        {
+          "id": "org-valdenian-geological-institute",
+          "name": "Valdenian Geological Institute",
+          "type": "organization"
+        }
+      ],
+      "first_seen": "2026-07-19T14:05:00Z",
+      "headline": "Kestrel Islands port authority issues coastal wave advisory after offshore earthquake",
+      "id": "evt_01K0A2Z6RMTH7N4J9W8G5A2E01",
+      "importance": 0.259,
+      "independent_source_count": 2,
+      "language": "en",
+      "last_change_type": "modified",
+      "last_updated": "2026-07-19T15:10:00Z",
+      "locations": [
+        "XA",
+        "XA-KB",
+        "XC"
+      ],
+      "merged_from": [],
+      "provenance": {
+        "build_id": "bld_01K0A2Z6RMTH7N4J9W8G5A2B02",
+        "code_version": "0.1.0",
+        "ruleset_version": "v1",
+        "schema_version": "0.1.0"
+      },
+      "published_at": "2026-07-19T15:10:00Z",
+      "ranking_hints": {
+        "affected_population": 0.34,
+        "duplication_ratio": 0.0,
+        "economic_consequence": 0.22,
+        "escalation_potential": 0.18,
+        "geographic_scope": 0.3,
+        "institutional_consequence": 0.26,
+        "irreversibility": 0.15,
+        "novelty": 0.72,
+        "persistence": 0.24,
+        "policy_significance": 0.2,
+        "scientific_significance": 0.68,
+        "security_consequence": 0.12
+      },
+      "schema_version": "0.1.0",
+      "slug": "kestrel-islands-coastal-wave-advisory",
+      "sources": [
+        {
+          "content_hash": "sha256:ffc319117a9da40df35ad8ff555649b09f232c16350a9b7a96707c322c85e0da",
+          "id": "src_01K0A2Z6RMTH7N4J9W8G5A2D01",
+          "independence_group": "valdenia-public-broadcasting",
+          "language": "en",
+          "published_at": "2026-07-19T13:52:00Z",
+          "publisher_id": "pub_01K0A2Z6RMTH7N4J9W8G5A2M5T",
+          "publisher_name": "Valdenia Public Broadcasting",
+          "reliability_tier": "A",
+          "retrieved_at": "2026-07-19T14:04:12Z",
+          "source_type": "primary_reporting",
+          "title": "Offshore earthquake recorded west of the Kestrel Basin",
+          "url": "https://vpb.example/news/2026/07/19/kestrel-basin-offshore-earthquake"
+        },
+        {
+          "content_hash": "sha256:6d01d4c20c5b0b0697eb9486b3ccf1f399fbf349f965245cfc496d7c68419c0a",
+          "id": "src_01K0A2Z6RMTH7N4J9W8G5A2D09",
+          "independence_group": "openwire-aggregator",
+          "language": "en",
+          "published_at": "2026-07-19T14:58:00Z",
+          "publisher_id": "pub_01K0A2Z6RMTH7N4J9W8G5A2P06",
+          "publisher_name": "Openwire Aggregator",
+          "reliability_tier": "D",
+          "retrieved_at": "2026-07-19T15:08:11Z",
+          "source_type": "aggregation",
+          "title": "Roundup: offshore quake reported near the Kestrel Basin",
+          "url": "https://ow.example/feed/2026/07/19/kestrel-basin-roundup"
+        }
+      ],
+      "split_into": [],
+      "status": "developing",
+      "summary": "The Valdenian Geological Institute reported an offshore earthquake west of the Kestrel Basin. Aggregated reporting placed a coastal wave advisory over three Kestrel Islands port districts; the magnitude remained preliminary.",
+      "superseded_by": null,
+      "supersedes": null,
+      "topics": [
+        "science",
+        "world"
+      ],
+      "version": 2
+    },
+    {
+      "claims": [
+        {
+          "claim_type": "policy_change",
+          "confidence": 0.6,
+          "core": true,
+          "evidence": [
+            {
+              "quote": "The Meridian Ministry of Trade published a revised controlled-equipment export schedule on Sunday.",
+              "source_id": "src_01K0A2Z6RMTH7N4J9W8G5A2D05",
+              "span_hash": "sha256-16:fcb7430eb6070822",
+              "stance": "supports"
+            }
+          ],
+          "extractor_version": "claims-0.1.0",
+          "first_seen": "2026-07-19T15:10:00Z",
+          "human_reviewed": false,
+          "id": "clm_01K0A2Z6RMTH7N4J9W8G5A2C04",
+          "last_evaluated": "2026-07-19T15:10:00Z",
+          "ruleset_version": "v1",
+          "status": "proposed",
+          "text": "The Meridian Ministry of Trade revised its controlled-equipment export schedule."
+        },
+        {
+          "claim_type": "quantity",
+          "confidence": 0.58,
+          "core": true,
+          "evidence": [
+            {
+              "source_id": "src_01K0A2Z6RMTH7N4J9W8G5A2D05",
+              "span_hash": "sha256-16:89b8586df94b457c",
+              "stance": "supports"
+            }
+          ],
+          "extractor_version": "claims-0.1.0",
+          "first_seen": "2026-07-19T15:10:00Z",
+          "human_reviewed": false,
+          "id": "clm_01K0A2Z6RMTH7N4J9W8G5A2C05",
+          "last_evaluated": "2026-07-19T15:10:00Z",
+          "ruleset_version": "v1",
+          "status": "proposed",
+          "text": "The revised schedule covers 43 equipment categories."
+        }
+      ],
+      "confidence": 0.587,
+      "data_status": "fixture",
+      "entities": [
+        {
+          "id": "geo-xb",
+          "name": "Meridia",
+          "type": "country"
+        },
+        {
+          "id": "org-aurelian-dynamics",
+          "name": "Aurelian Dynamics",
+          "type": "organization"
+        },
+        {
+          "id": "org-meridian-ministry-of-trade",
+          "name": "Meridian Ministry of Trade",
+          "type": "organization"
+        },
+        {
+          "id": "org-northwind-semiconductor",
+          "name": "Northwind Semiconductor",
+          "type": "organization"
+        }
+      ],
+      "first_seen": "2026-07-19T15:10:00Z",
+      "headline": "Meridian Ministry of Trade revises export licensing for precision machining equipment",
+      "id": "evt_01K0A2Z6RMTH7N4J9W8G5A2E02",
+      "importance": 0.439,
+      "independent_source_count": 1,
+      "language": "en",
+      "last_change_type": "added",
+      "last_updated": "2026-07-19T15:10:00Z",
+      "locations": [
+        "XB"
+      ],
+      "merged_from": [],
+      "provenance": {
+        "build_id": "bld_01K0A2Z6RMTH7N4J9W8G5A2B02",
+        "code_version": "0.1.0",
+        "ruleset_version": "v1",
+        "schema_version": "0.1.0"
+      },
+      "published_at": "2026-07-19T15:10:00Z",
+      "ranking_hints": {
+        "affected_population": 0.28,
+        "duplication_ratio": 0.0,
+        "economic_consequence": 0.74,
+        "escalation_potential": 0.3,
+        "geographic_scope": 0.42,
+        "institutional_consequence": 0.66,
+        "irreversibility": 0.35,
+        "novelty": 0.58,
+        "persistence": 0.46,
+        "policy_significance": 0.8,
+        "scientific_significance": 0.12,
+        "security_consequence": 0.4
+      },
+      "schema_version": "0.1.0",
+      "slug": "meridia-export-licensing-revision",
+      "sources": [
+        {
+          "content_hash": "sha256:5f86e19e2d1107eb945d0a07cb65901d7f585c8dc6b5a6845c37334728584f42",
+          "id": "src_01K0A2Z6RMTH7N4J9W8G5A2D05",
+          "independence_group": "meridian-wire-service",
+          "language": "en",
+          "published_at": "2026-07-19T15:02:00Z",
+          "publisher_id": "pub_01K0A2Z6RMTH7N4J9W8G5A2M6V",
+          "publisher_name": "Meridian Wire Service",
+          "reliability_tier": "A",
+          "retrieved_at": "2026-07-19T15:09:40Z",
+          "source_type": "primary_reporting",
+          "title": "Meridia revises export licensing for precision machining equipment",
+          "url": "https://mws.example/wire/2026/07/19/meridia-export-licensing"
+        }
+      ],
+      "split_into": [],
+      "status": "signal",
+      "summary": "The Meridian Ministry of Trade published a revised controlled-equipment export schedule expanding licensing requirements for precision machining equipment.",
+      "superseded_by": null,
+      "supersedes": null,
+      "topics": [
+        "business",
+        "politics"
+      ],
+      "version": 1
+    }
+  ],
+  "expected_change_types": {
+    "evt_01K0A2Z6RMTH7N4J9W8G5A2E01": "modified",
+    "evt_01K0A2Z6RMTH7N4J9W8G5A2E02": "added"
+  },
+  "name": "developing",
+  "published_at": "2026-07-19T15:10:00Z",
+  "removed": [],
+  "schema_version": "0.1.0",
+  "step": 2,
+  "summary": "More sources arrive and the core claims are still unverified, so the event moves to developing. A second event enters the feed in the same batch."
+}

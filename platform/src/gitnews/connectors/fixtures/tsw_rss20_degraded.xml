@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Synthetic fixture. Trade Signal Weekly does not exist; tsw.example is an RFC 2606
+  reserved domain and cannot resolve. See docs/SOURCES.md section 9.
+
+  Well-formed XML, badly-formed content. Every item here is broken in a way real feeds
+  are broken, and the connector must keep the rest of the feed when one item fails:
+
+    1. unparseable pubDate                    -> published_at is None, item kept
+    2. no pubDate at all                      -> published_at is None, item kept
+    3. no <link>                              -> item DROPPED (cannot be cited)
+    4. no <title>, no <guid>                  -> kept; identity falls back to the URL
+    5. a title far beyond the 500-char bound  -> truncated at the parse boundary
+    6. a mailto: link                         -> item DROPPED (not an http(s) document)
+-->
+<rss version="2.0">
+  <channel>
+    <title>Trade Signal Weekly</title>
+    <link>https://tsw.example/</link>
+    <description>Trade and freight analysis.</description>
+
+    <item>
+      <title>Calder Freight Group revises Kestrel Islands sailing schedule</title>
+      <link>https://tsw.example/2026/07/18/calder-sailing-schedule</link>
+      <guid>tsw-calder-sailing</guid>
+      <pubDate>last Tuesday, probably</pubDate>
+      <description>Analysis of the revised schedule.</description>
+    </item>
+
+    <item>
+      <title>Meridian tariff schedule: what changes for bonded warehousing</title>
+      <link>https://tsw.example/2026/07/17/bonded-warehousing</link>
+      <guid>tsw-bonded-warehousing</guid>
+      <description>No publication date is stated anywhere in this item.</description>
+    </item>
+
+    <item>
+      <title>This item can never be cited because it has no link</title>
+      <guid>tsw-no-link</guid>
+      <pubDate>Fri, 17 Jul 2026 08:00:00 GMT</pubDate>
+    </item>
+
+    <item>
+      <link>https://tsw.example/2026/07/16/untitled-note</link>
+      <pubDate>Thu, 16 Jul 2026 11:00:00 GMT</pubDate>
+      <description>No title and no guid. Identity must fall back to the canonical URL.</description>
+    </item>
+
+    <item>
+      <title>Aurelian Dynamics port tender AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA</title>
+      <link>https://tsw.example/2026/07/15/tender-analysis</link>
+      <guid>tsw-tender-analysis</guid>
+      <pubDate>Wed, 15 Jul 2026 09:30:00 GMT</pubDate>
+    </item>
+
+    <item>
+      <title>Corrections desk</title>
+      <link>mailto:corrections@tsw.example</link>
+      <guid>tsw-corrections-desk</guid>
+      <pubDate>Wed, 15 Jul 2026 08:00:00 GMT</pubDate>
+    </item>
+  </channel>
+</rss>

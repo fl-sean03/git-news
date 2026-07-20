@@ -1,0 +1,124 @@
+{
+  "$schema": "../../../../../schema/event.schema.json",
+  "claims": [
+    {
+      "claim_type": "policy_change",
+      "confidence": 0.82,
+      "core": true,
+      "evidence": [
+        {
+          "source_id": "src_01K0A2Z6RMTH7N4J9W8G5A2D05",
+          "span_hash": "sha256-16:89b8586df94b457c",
+          "stance": "supports"
+        },
+        {
+          "source_id": "src_01K0A2Z6RMTH7N4J9W8G5A2D10",
+          "span_hash": "sha256-16:ec3000ff8470ea80",
+          "stance": "supports"
+        }
+      ],
+      "extractor_version": "claims-0.1.0",
+      "first_seen": "2026-07-19T18:15:00Z",
+      "human_reviewed": false,
+      "id": "clm_01K0A2Z6RMTH7N4J9W8G5A2C09",
+      "last_evaluated": "2026-07-19T18:15:00Z",
+      "ruleset_version": "v1",
+      "status": "verified",
+      "text": "The Meridian Ministry of Trade opened a consultation on dual-use software export controls."
+    }
+  ],
+  "confidence": 0.82,
+  "data_status": "fixture",
+  "entities": [
+    {
+      "id": "geo-xb",
+      "name": "Meridia",
+      "type": "country"
+    },
+    {
+      "id": "org-calder-freight-group",
+      "name": "Calder Freight Group",
+      "type": "organization"
+    },
+    {
+      "id": "org-meridian-ministry-of-trade",
+      "name": "Meridian Ministry of Trade",
+      "type": "organization"
+    }
+  ],
+  "first_seen": "2026-07-19T18:15:00Z",
+  "headline": "Meridia opens consultation on dual-use software export controls",
+  "id": "evt_01K0A2Z6RMTH7N4J9W8G5A2E05",
+  "importance": 0.325,
+  "independent_source_count": 2,
+  "language": "en",
+  "last_change_type": "added",
+  "last_updated": "2026-07-19T18:15:00Z",
+  "locations": [
+    "XB"
+  ],
+  "merged_from": [],
+  "provenance": {
+    "build_id": "bld_01K0A2Z6RMTH7N4J9W8G5A2G01",
+    "code_version": "0.1.0",
+    "ruleset_version": "v1",
+    "schema_version": "0.1.0"
+  },
+  "published_at": "2026-07-19T19:00:00Z",
+  "ranking_hints": {
+    "affected_population": 0.18,
+    "duplication_ratio": 0.0,
+    "economic_consequence": 0.4,
+    "escalation_potential": 0.2,
+    "geographic_scope": 0.3,
+    "institutional_consequence": 0.48,
+    "irreversibility": 0.2,
+    "novelty": 0.62,
+    "persistence": 0.22,
+    "policy_significance": 0.64,
+    "scientific_significance": 0.24,
+    "security_consequence": 0.26
+  },
+  "schema_version": "0.1.0",
+  "slug": "meridia-dual-use-software-consultation",
+  "sources": [
+    {
+      "content_hash": "sha256:5f86e19e2d1107eb945d0a07cb65901d7f585c8dc6b5a6845c37334728584f42",
+      "id": "src_01K0A2Z6RMTH7N4J9W8G5A2D05",
+      "independence_group": "meridian-wire-service",
+      "language": "en",
+      "published_at": "2026-07-19T15:02:00Z",
+      "publisher_id": "pub_01K0A2Z6RMTH7N4J9W8G5A2M6V",
+      "publisher_name": "Meridian Wire Service",
+      "reliability_tier": "A",
+      "retrieved_at": "2026-07-19T15:09:40Z",
+      "source_type": "primary_reporting",
+      "title": "Meridia revises export licensing for precision machining equipment",
+      "url": "https://mws.example/wire/2026/07/19/meridia-export-licensing"
+    },
+    {
+      "content_hash": "sha256:9cc986f35acbb0141fb8ac3c977212736486347bb84987e3816da3825e4edd57",
+      "id": "src_01K0A2Z6RMTH7N4J9W8G5A2D10",
+      "independence_group": "kestrel-chronicle",
+      "language": "en",
+      "published_at": "2026-07-19T17:24:00Z",
+      "publisher_id": "pub_01K0A2Z6RMTH7N4J9W8G5A2P03",
+      "publisher_name": "The Kestrel Chronicle",
+      "reliability_tier": "B",
+      "retrieved_at": "2026-07-19T17:35:29Z",
+      "source_type": "primary_reporting",
+      "title": "Kestrel transhipment operators weigh Meridian licensing changes",
+      "url": "https://kc.example/2026/07/19/kestrel-transhipment-meridian-licensing"
+    }
+  ],
+  "split_into": [],
+  "status": "confirmed",
+  "summary": "Alongside the equipment schedule revision, the Meridian Ministry of Trade opened a consultation on export controls for dual-use software. Kestrel Islands transhipment operators are among the respondents.",
+  "superseded_by": null,
+  "supersedes": null,
+  "topics": [
+    "politics",
+    "technology"
+  ],
+  "version": 1
+}

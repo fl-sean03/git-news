@@ -1,0 +1,21 @@
+{
+  "build_id": "bld_01K0A2Z6RMTH7N4J9W8G5A2G01",
+  "data_status": "fixture",
+  "entries": [],
+  "generated_at": "2026-07-19T19:00:00Z",
+  "profile": "health",
+  "schema_version": "0.1.0",
+  "weights": {
+    "affected_population": 0.24,
+    "economic_consequence": 0.05,
+    "escalation_potential": 0.08,
+    "geographic_scope": 0.09,
+    "institutional_consequence": 0.07,
+    "irreversibility": 0.11,
+    "novelty": 0.04,
+    "persistence": 0.06,
+    "policy_significance": 0.1,
+    "scientific_significance": 0.15,
+    "security_consequence": 0.01
+  }
+}

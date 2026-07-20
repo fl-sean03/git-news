@@ -1,0 +1,474 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "common.defs.json",
+  "title": "GIT News shared definitions",
+  "description": "Every type used by more than one public schema is defined here exactly once. A vocabulary duplicated across files drifts -- the same argument that removed the duplicate retraction representation (ADR-0008) and the reciprocal source->claim edge (ADR-0010). Nothing in this file is a root schema; it is referenced as common.defs.json#/$defs/<Name>. Frozen at schema version 0.1.0; changing any enum member here is a governance act (dev guide 8.6).",
+  "$defs": {
+    "Timestamp": {
+      "title": "Timestamp",
+      "description": "RFC 3339, UTC, Z suffix, second precision, no fractional part (BUILD_PLAN 2.2). Sub-second precision is excluded rather than merely discouraged: it is never editorially meaningful for a news event, and admitting it would let two builds that mean the same instant emit different bytes, breaking the byte-identical rebuild gate (guide 16.2).",
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+    },
+
+    "Score": {
+      "title": "Score",
+      "description": "A published score on [0, 1], canonically carried to at most 3 decimal places (BUILD_PLAN 2.3). The decimal-place constraint is deliberately NOT expressed as multipleOf: 0.001 -- see the note on 'Contribution'. Quantization is a producer obligation, enforced by gitnews.core.canonical.score() (ROUND_HALF_EVEN, SCORE_PLACES=3), not by this schema.",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+
+    "Contribution": {
+      "title": "Contribution",
+      "description": "A weighted per-feature contribution to a rank score. Unlike Score this may be NEGATIVE, because penalties are contributions too (README lines 506-514 show 'uncertainty penalty -0.04'). Range is [-1, 1]; canonical form is 3 decimal places.\n\nWHY NO multipleOf: 0.001 HERE OR ON Score: the reference validator (jsonschema 4.26, draft 2020-12) implements multipleOf on floats as `int(instance / dB) != instance / dB`, with no tolerance. Under IEEE-754 that rejects 126 of the 1001 legal 3-decimal values on [0, 1] -- including ordinary scores such as 0.94, 0.47 and 0.043. Declaring multipleOf: 0.001 would therefore make the publication gate reject roughly one in eight legal scores. A contract that rejects conforming data is worse than one that documents the constraint in prose and enforces it at the producer, so the constraint is stated here and enforced by canonical.score().",
+      "type": "number",
+      "minimum": -1,
+      "maximum": 1
+    },
+
+    "Count": {
+      "title": "Count",
+      "description": "A non-negative cardinality.",
+      "type": "integer",
+      "minimum": 0
+    },
+
+    "Version": {
+      "title": "Version",
+      "description": "Monotonic object version, starting at 1. Incremented on every material change, so a consumer can detect a missed update by a gap without diffing content.",
+      "type": "integer",
+      "minimum": 1
+    },
+
+    "SchemaVersion": {
+      "title": "SchemaVersion",
+      "description": "Frozen public schema version, present on every public record (guide 8.6). A const rather than a pattern: a record claiming a version this schema cannot describe must fail the gate, not be accepted optimistically.",
+      "const": "0.1.0"
+    },
+
+    "VersionString": {
+      "title": "VersionString",
+      "description": "A free-form component version (code, ruleset, extractor, connector, model, prompt). Not pinned to semver: rulesets are versioned 'v1' and models carry vendor names, and forcing them into semver would produce fiction.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._@:+-]*$"
+    },
+
+    "DataStatus": {
+      "title": "DataStatus",
+      "description": "Whether a record describes the real world or a synthetic fixture. Required on every generated artifact (BUILD_PLAN 2.10). This repository is public, and synthetic events that read like real news must never be mistakable for real news -- the label is machine-checkable so a consumer can refuse fixture data outright.",
+      "enum": ["live", "fixture"]
+    },
+
+    "EventId": {
+      "title": "EventId",
+      "description": "Prefixed ULID for an event. Identity is never derived from a headline, because headlines change (guide 8.2).",
+      "type": "string",
+      "pattern": "^evt_[0-9A-HJKMNP-TV-Z]{26}$"
+    },
+    "ClaimId": {
+      "title": "ClaimId",
+      "description": "Prefixed ULID for a claim.",
+      "type": "string",
+      "pattern": "^clm_[0-9A-HJKMNP-TV-Z]{26}$"
+    },
+    "SourceId": {
+      "title": "SourceId",
+      "description": "Prefixed ULID for a source document. A document is not a publisher; publishers carry pub_ identifiers (ADR-0009).",
+      "type": "string",
+      "pattern": "^src_[0-9A-HJKMNP-TV-Z]{26}$"
+    },
+    "PublisherId": {
+      "title": "PublisherId",
+      "description": "Prefixed ULID for a registry publisher entity.",
+      "type": "string",
+      "pattern": "^pub_[0-9A-HJKMNP-TV-Z]{26}$"
+    },
+    "UpdateId": {
+      "title": "UpdateId",
+      "description": "Prefixed ULID for a published update manifest.",
+      "type": "string",
+      "pattern": "^upd_[0-9A-HJKMNP-TV-Z]{26}$"
+    },
+    "BuildId": {
+      "title": "BuildId",
+      "description": "Prefixed ULID for a single publication build. Stamped into provenance so any artifact can be traced back to the run that produced it.",
+      "type": "string",
+      "pattern": "^bld_[0-9A-HJKMNP-TV-Z]{26}$"
+    },
+    "CorrectionId": {
+      "title": "CorrectionId",
+      "description": "Prefixed ULID for a correction record.",
+      "type": "string",
+      "pattern": "^cor_[0-9A-HJKMNP-TV-Z]{26}$"
+    },
+
+    "NullableEventId": {
+      "title": "NullableEventId",
+      "description": "An event reference that is explicitly absent rather than omitted. Emitting `\"supersedes\": null` instead of dropping the key keeps every event object the same shape, so a diff shows a supersession appearing as a value change on a stable line rather than as an inserted line.",
+      "anyOf": [
+        { "$ref": "#/$defs/EventId" },
+        { "type": "null" }
+      ]
+    },
+
+    "CommitSha": {
+      "title": "CommitSha",
+      "description": "A Git commit hash, full or abbreviated. Lower-case hex only; the README uses a 16-character abbreviation (line 542).",
+      "type": "string",
+      "pattern": "^[0-9a-f]{7,64}$"
+    },
+
+    "ContentHash": {
+      "title": "ContentHash",
+      "description": "Algorithm-prefixed SHA-256 of exact content, as produced by gitnews.core.hashing.content_hash. The algorithm prefix means a future migration is legible in the data rather than inferred from string length.",
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+
+    "SpanHash": {
+      "title": "SpanHash",
+      "description": "Truncated digest locating an evidence span without reproducing it (gitnews.core.hashing.span_hash). Enough to verify a span you already hold, not enough to reconstruct one you do not -- which is what keeps evidence pointers inside quotation limits (guide 25.1, ADR-0013).",
+      "type": "string",
+      "pattern": "^sha256-16:[0-9a-f]{16}$"
+    },
+
+    "Url": {
+      "title": "Url",
+      "description": "An absolute http(s) URL. Bounded length because source-derived strings are hostile input (guide 24) and an unbounded URL is a denial-of-service surface in every downstream renderer.",
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https?://[^\\s]+$",
+      "minLength": 8,
+      "maxLength": 2048
+    },
+
+    "Slug": {
+      "title": "Slug",
+      "description": "Lower-case hyphenated identifier used for non-ULID grouping keys (independence groups, ownership groups, event slugs). Constrained to one canonical spelling so that 'Meridian Wire Service' and 'meridian wire service' cannot become two independence groups and thereby fake independent corroboration (guide 10.1).",
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "minLength": 1,
+      "maxLength": 100
+    },
+
+    "EntityId": {
+      "title": "EntityId",
+      "description": "Entity-resolution key. Deliberately NOT a prefixed ULID: entities are a resolution namespace shared across events, not ledger objects with their own version history, and a stable readable key ('geo-xa') is what makes cross-event entity joins auditable by hand.",
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_.:-]{0,127}$"
+    },
+
+    "EntityType": {
+      "title": "EntityType",
+      "description": "Coarse entity classification. 'other' exists so an unresolved entity is labelled rather than silently miscategorised.",
+      "enum": ["country", "organization", "person", "place", "product", "other"]
+    },
+
+    "Entity": {
+      "title": "Entity",
+      "description": "A named participant in an event. Display names live here and nowhere else: locations[] carries ISO codes only, so a country's rendered name is stated once (ADR-0004).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "type"],
+      "properties": {
+        "id": { "$ref": "#/$defs/EntityId" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "type": { "$ref": "#/$defs/EntityType" }
+      }
+    },
+
+    "Iso3166Alpha2": {
+      "title": "Iso3166Alpha2",
+      "description": "ISO 3166-1 alpha-2 country code. Fixtures use the user-assigned range (XA, XB, XC) so no synthetic record can be read as a statement about a real country (BUILD_PLAN 2.10).",
+      "type": "string",
+      "pattern": "^[A-Z]{2}$"
+    },
+
+    "Iso3166": {
+      "title": "Iso3166",
+      "description": "ISO 3166-1 alpha-2 country code, or an ISO 3166-2 subdivision code. Codes only -- the README contradicts itself between [\"US\"] and [\"United States\"], and ADR-0004 resolves it in favour of codes so that location matching is exact rather than string-similarity guesswork.",
+      "type": "string",
+      "pattern": "^[A-Z]{2}(-[A-Z0-9]{1,3})?$"
+    },
+
+    "LanguageTag": {
+      "title": "LanguageTag",
+      "description": "BCP 47 language tag, primary subtag lower-case.",
+      "type": "string",
+      "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$",
+      "maxLength": 35
+    },
+
+    "EventStatus": {
+      "title": "EventStatus",
+      "description": "Event lifecycle state (BUILD_PLAN 2.6, guide 12.2). 'retracted' and 'dismissed' are terminal. This enum is the single authoritative representation of retraction: the boolean `retracted` field from the README's sketch is removed, because three representations of one fact drift (ADR-0008).",
+      "enum": [
+        "signal",
+        "developing",
+        "confirmed",
+        "disputed",
+        "resolved",
+        "retracted",
+        "dismissed"
+      ]
+    },
+
+    "ClaimStatus": {
+      "title": "ClaimStatus",
+      "description": "Claim verification state (guide 12.3). 'verified' is reached only through the published confirmation ruleset; 'refuted' and 'retracted' are distinct because evidence against a claim is not the same act as withdrawing it.",
+      "enum": [
+        "proposed",
+        "corroborated",
+        "verified",
+        "disputed",
+        "refuted",
+        "retracted"
+      ]
+    },
+
+    "ChangeType": {
+      "title": "ChangeType",
+      "description": "The canonical ten-value change vocabulary (BUILD_PLAN 2.5). Note what is absent: 'removed' is NOT a change type. An event leaving the active window is a window transition, not a statement that anything about the event changed, and conflating them would make the diff report material change where there is none.",
+      "enum": [
+        "added",
+        "modified",
+        "confirmed",
+        "corrected",
+        "superseded",
+        "merged",
+        "split",
+        "retracted",
+        "rank_changed",
+        "metadata_only"
+      ]
+    },
+
+    "SourceType": {
+      "title": "SourceType",
+      "description": "What kind of evidence a source document is (guide 8.5). This drives the confirmation ruleset directly -- R1 requires official_primary, R3 requires direct_evidence (BUILD_PLAN 2.7) -- so it is a verification input, not a descriptive label.",
+      "enum": [
+        "official_primary",
+        "primary_reporting",
+        "direct_evidence",
+        "expert_analysis",
+        "secondary_reporting",
+        "aggregation",
+        "press_release",
+        "social_attributable"
+      ]
+    },
+
+    "ReliabilityTier": {
+      "title": "ReliabilityTier",
+      "description": "Publisher reliability band A (highest) through D. Tiers A and B are the only ones that satisfy confirmation rules R2 and R3 (BUILD_PLAN 2.7).",
+      "enum": ["A", "B", "C", "D"]
+    },
+
+    "Stance": {
+      "title": "Stance",
+      "description": "The direction of an evidence edge. Contradiction is a first-class value, not the absence of support: the README promises explicit contradiction records (line 400) and the evidence edge list is the only place they can live (ADR-0010).",
+      "enum": ["supports", "contradicts"]
+    },
+
+    "Topic": {
+      "title": "Topic",
+      "description": "Published topic vocabulary. Closed by design: topics select ranking profiles and route webhook subscriptions, so an unrecognised topic would silently drop an event out of every filtered feed. (The README's example event carries \"trade\", which is not a member; it maps to \"business\" or \"politics\".)",
+      "enum": [
+        "technology",
+        "science",
+        "business",
+        "politics",
+        "world",
+        "security",
+        "health",
+        "climate"
+      ]
+    },
+
+    "RankingProfile": {
+      "title": "RankingProfile",
+      "description": "A published weighting profile: the global feed, or one per topic. Topic profiles reweight the same eleven features rather than using different ones, so a score is comparable across profiles (BUILD_PLAN 2.8).",
+      "enum": [
+        "global",
+        "technology",
+        "science",
+        "business",
+        "politics",
+        "world",
+        "security",
+        "health",
+        "climate"
+      ]
+    },
+
+    "FeatureWeights": {
+      "title": "FeatureWeights",
+      "description": "The eleven interpretable ranking features and their weights under one profile. All eleven are required and additional keys are rejected: a profile that silently omits a feature would score events on a different basis than the one it publishes, which defeats the point of publishing weights at all (README line 77, 'No opaque ranking state'). Weights are expected to sum to 1.00; JSON Schema cannot express that, so it is asserted in the ranking module's tests instead.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "affected_population",
+        "economic_consequence",
+        "escalation_potential",
+        "geographic_scope",
+        "institutional_consequence",
+        "irreversibility",
+        "novelty",
+        "persistence",
+        "policy_significance",
+        "scientific_significance",
+        "security_consequence"
+      ],
+      "properties": {
+        "affected_population": { "$ref": "#/$defs/Score" },
+        "economic_consequence": { "$ref": "#/$defs/Score" },
+        "escalation_potential": { "$ref": "#/$defs/Score" },
+        "geographic_scope": { "$ref": "#/$defs/Score" },
+        "institutional_consequence": { "$ref": "#/$defs/Score" },
+        "irreversibility": { "$ref": "#/$defs/Score" },
+        "novelty": { "$ref": "#/$defs/Score" },
+        "persistence": { "$ref": "#/$defs/Score" },
+        "policy_significance": { "$ref": "#/$defs/Score" },
+        "scientific_significance": { "$ref": "#/$defs/Score" },
+        "security_consequence": { "$ref": "#/$defs/Score" }
+      }
+    },
+
+    "RankingComponents": {
+      "title": "RankingComponents",
+      "description": "The per-feature contribution breakdown printed by `gitnews explain-rank` (README lines 500-514). Each value is weight x feature, plus the two penalties as negative contributions. All thirteen keys are required so the breakdown always sums to the published importance and a consumer can verify the arithmetic rather than trust it.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "affected_population",
+        "confidence_penalty",
+        "duplication_penalty",
+        "economic_consequence",
+        "escalation_potential",
+        "geographic_scope",
+        "institutional_consequence",
+        "irreversibility",
+        "novelty",
+        "persistence",
+        "policy_significance",
+        "scientific_significance",
+        "security_consequence"
+      ],
+      "properties": {
+        "affected_population": { "$ref": "#/$defs/Contribution" },
+        "confidence_penalty": { "$ref": "#/$defs/Contribution" },
+        "duplication_penalty": { "$ref": "#/$defs/Contribution" },
+        "economic_consequence": { "$ref": "#/$defs/Contribution" },
+        "escalation_potential": { "$ref": "#/$defs/Contribution" },
+        "geographic_scope": { "$ref": "#/$defs/Contribution" },
+        "institutional_consequence": { "$ref": "#/$defs/Contribution" },
+        "irreversibility": { "$ref": "#/$defs/Contribution" },
+        "novelty": { "$ref": "#/$defs/Contribution" },
+        "persistence": { "$ref": "#/$defs/Contribution" },
+        "policy_significance": { "$ref": "#/$defs/Contribution" },
+        "scientific_significance": { "$ref": "#/$defs/Contribution" },
+        "security_consequence": { "$ref": "#/$defs/Contribution" }
+      }
+    },
+
+    "RankingHints": {
+      "title": "RankingHints",
+      "description": "The raw, time-independent feature vector an event was scored on, cached on the event itself. Optional and partial by nature -- a feature the extractor could not determine is omitted rather than guessed at 0, because a guessed 0 is indistinguishable from a measured 0 and would silently depress importance. Storing the inputs here is what lets `explain-rank` reconstruct a score from the event file alone. Contains no time-dependent term: freshness is computed at render time and lives only in rankings (ADR-0006).",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "affected_population": { "$ref": "#/$defs/Score" },
+        "duplication_ratio": { "$ref": "#/$defs/Score" },
+        "economic_consequence": { "$ref": "#/$defs/Score" },
+        "escalation_potential": { "$ref": "#/$defs/Score" },
+        "geographic_scope": { "$ref": "#/$defs/Score" },
+        "institutional_consequence": { "$ref": "#/$defs/Score" },
+        "irreversibility": { "$ref": "#/$defs/Score" },
+        "novelty": { "$ref": "#/$defs/Score" },
+        "persistence": { "$ref": "#/$defs/Score" },
+        "policy_significance": { "$ref": "#/$defs/Score" },
+        "scientific_significance": { "$ref": "#/$defs/Score" },
+        "security_consequence": { "$ref": "#/$defs/Score" }
+      }
+    },
+
+    "Provenance": {
+      "title": "Provenance",
+      "description": "What produced this record (guide 2.8, ADR-0012). Designed in from the first schema version rather than retrofitted: adding provenance to a ledger that already has history means every historical record is permanently unattributable. model and prompt_version are optional because deterministic rule-based paths do not involve a model, and recording one that was not used would be a false attestation.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["build_id", "code_version", "ruleset_version", "schema_version"],
+      "properties": {
+        "build_id": { "$ref": "#/$defs/BuildId" },
+        "code_version": { "$ref": "#/$defs/VersionString" },
+        "ruleset_version": { "$ref": "#/$defs/VersionString" },
+        "schema_version": { "$ref": "#/$defs/SchemaVersion" },
+        "model": { "$ref": "#/$defs/VersionString" },
+        "prompt_version": { "$ref": "#/$defs/VersionString" }
+      }
+    },
+
+    "ChangeCounts": {
+      "title": "ChangeCounts",
+      "description": "Complete cardinality of a published update, one key per change type plus 'removed'. Every key is required even when zero: an omitted zero key would make the manifest's shape depend on its content, so a bucket becoming non-empty would show up in the diff as an inserted line rather than a changed value. There is deliberately no 'total' -- it is derivable, and a stored derived total is one more thing that can disagree with its inputs (the ADR-0008 lesson).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "added",
+        "confirmed",
+        "corrected",
+        "merged",
+        "metadata_only",
+        "modified",
+        "rank_changed",
+        "removed",
+        "retracted",
+        "split",
+        "superseded"
+      ],
+      "properties": {
+        "added": { "$ref": "#/$defs/Count" },
+        "confirmed": { "$ref": "#/$defs/Count" },
+        "corrected": { "$ref": "#/$defs/Count" },
+        "merged": { "$ref": "#/$defs/Count" },
+        "metadata_only": { "$ref": "#/$defs/Count" },
+        "modified": { "$ref": "#/$defs/Count" },
+        "rank_changed": { "$ref": "#/$defs/Count" },
+        "removed": { "$ref": "#/$defs/Count" },
+        "retracted": { "$ref": "#/$defs/Count" },
+        "split": { "$ref": "#/$defs/Count" },
+        "superseded": { "$ref": "#/$defs/Count" }
+      }
+    },
+
+    "ChangeCountsSparse": {
+      "title": "ChangeCountsSparse",
+      "description": "The same buckets with none required, for the webhook payload only. The README's published payload (lines 543-548) carries just the non-zero buckets, and a webhook body is HMAC-signed and delivered over the wire where the manifest's stable-shape argument does not apply. Consumers must treat an absent key as zero.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "added": { "$ref": "#/$defs/Count" },
+        "confirmed": { "$ref": "#/$defs/Count" },
+        "corrected": { "$ref": "#/$defs/Count" },
+        "merged": { "$ref": "#/$defs/Count" },
+        "metadata_only": { "$ref": "#/$defs/Count" },
+        "modified": { "$ref": "#/$defs/Count" },
+        "rank_changed": { "$ref": "#/$defs/Count" },
+        "removed": { "$ref": "#/$defs/Count" },
+        "retracted": { "$ref": "#/$defs/Count" },
+        "split": { "$ref": "#/$defs/Count" },
+        "superseded": { "$ref": "#/$defs/Count" }
+      }
+    },
+
+    "EventPath": {
+      "title": "EventPath",
+      "description": "Repository-relative path to an event file, partitioned by first_seen down to the hour (guide 17.2, BUILD_PLAN 2.4). Partitioning by first_seen rather than last_updated is what guarantees a file never moves: a moved file appears in a diff as a delete plus an add, which would misreport an updated event as a removed one.",
+      "type": "string",
+      "pattern": "^events/[0-9]{4}/[0-9]{2}/[0-9]{2}/[0-9]{2}/evt_[0-9A-HJKMNP-TV-Z]{26}\\.json$"
+    }
+  }
+}

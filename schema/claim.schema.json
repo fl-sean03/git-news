@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "claim.schema.json",
+  "title": "GIT News claim",
+  "description": "A single assertable statement carried by an event, with the evidence for and against it.\n\nEvidence is a SINGLE directed edge list living on the claim (ADR-0010). The README's sketch put `source_ids` on the claim and a reciprocal `supports` array on the source -- two representations of one edge, guaranteed to drift, and neither with anywhere to record a contradiction. Here every edge is one entry with an explicit stance, so 'this source contradicts this claim' is expressible, which the README promises (line 400) but its object model could not carry.\n\nThe root of this file validates a single claim, so schema/examples/claim.example.json is one claim object.",
+  "$ref": "#/$defs/EmbeddedClaim",
+  "$defs": {
+    "Evidence": {
+      "title": "Evidence",
+      "description": "One directed edge from a source document to this claim. quote and span_hash are both optional and serve different needs: a quote is human-verifiable but legally bounded, a span hash is unbounded but only verifiable by someone who already holds the document. Most edges carry span_hash; only edges under a permissive redistribution policy carry a quote.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_id", "stance"],
+      "properties": {
+        "source_id": {
+          "description": "Must appear in the parent event's sources[]. JSON Schema cannot express that cross-array constraint; it is checked in the publication gate.",
+          "$ref": "common.defs.json#/$defs/SourceId"
+        },
+        "stance": { "$ref": "common.defs.json#/$defs/Stance" },
+        "quote": {
+          "description": "Verbatim supporting text, capped at 300 characters. The cap is a legal boundary, not a style preference: GIT News stores 'limited quotation where legally permitted' and does not republish full articles (README lines 789, 799). A source's own quotation_limit may be lower and takes precedence.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "span_hash": {
+          "description": "Locates the supporting span without reproducing it -- enough to verify a span you already hold, not enough to reconstruct one you do not (ADR-0013).",
+          "$ref": "common.defs.json#/$defs/SpanHash"
+        }
+      }
+    },
+
+    "ClaimType": {
+      "title": "ClaimType",
+      "description": "What kind of assertion this is. Type drives verification: a `quantity` claim is corrected when a number moves, an `attribution` claim is corrected when the speaker changes, and the correction vocabulary in correction.schema.json mirrors these distinctions so a correction can be matched to what it actually corrected.",
+      "enum": [
+        "occurrence",
+        "quantity",
+        "date",
+        "location",
+        "attribution",
+        "causation",
+        "policy_change",
+        "legal_status",
+        "financial_result",
+        "organizational_action"
+      ]
+    },
+
+    "EmbeddedClaim": {
+      "title": "EmbeddedClaim",
+      "description": "A claim as it appears inside an event's claims[]. Claims have no independent file: they are only ever meaningful relative to the event they describe, and giving them their own path would create a second place for an event's facts to live.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "claim_type",
+        "confidence",
+        "core",
+        "evidence",
+        "extractor_version",
+        "first_seen",
+        "human_reviewed",
+        "id",
+        "last_evaluated",
+        "ruleset_version",
+        "status",
+        "text"
+      ],
+      "properties": {
+        "id": { "$ref": "common.defs.json#/$defs/ClaimId" },
+
+        "text": {
+          "description": "The assertion in one sentence. Bounded because extracted text is hostile input (guide 24).",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+
+        "claim_type": { "$ref": "#/$defs/ClaimType" },
+
+        "status": { "$ref": "common.defs.json#/$defs/ClaimStatus" },
+
+        "confidence": { "$ref": "common.defs.json#/$defs/Score" },
+
+        "core": {
+          "description": "Whether this claim is load-bearing for the event's status. Event status and confidence derive from core claims only (BUILD_PLAN 2.7), so marking a peripheral detail core would let it hold an event out of `confirmed`.",
+          "type": "boolean"
+        },
+
+        "evidence": {
+          "description": "At least one edge is required. A claim with no evidence is an assertion by the pipeline itself, which is exactly what this ledger refuses to publish -- provenance over authority (README line 917). Sorted by (source_id, stance).",
+          "type": "array",
+          "items": { "$ref": "#/$defs/Evidence" },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+
+        "first_seen": { "$ref": "common.defs.json#/$defs/Timestamp" },
+
+        "last_evaluated": {
+          "description": "When the confirmation ruleset was last run against this claim. Distinct from last_updated on the event: re-evaluating a claim and finding nothing changed is not a material change and must not rewrite the event.",
+          "$ref": "common.defs.json#/$defs/Timestamp"
+        },
+
+        "extractor_version": {
+          "description": "Which extractor produced this claim. Recorded per claim rather than per event because an event accumulates claims across many builds, and attributing all of them to the latest extractor would be false.",
+          "$ref": "common.defs.json#/$defs/VersionString"
+        },
+
+        "ruleset_version": {
+          "description": "Which confirmation ruleset last evaluated this claim (BUILD_PLAN 2.7). Published so that a status can be re-derived and audited against the rules that actually produced it.",
+          "$ref": "common.defs.json#/$defs/VersionString"
+        },
+
+        "human_reviewed": {
+          "description": "True only for claims verified under rule R4, documented human review. Kept separate from status because 'a human approved this' and 'the automated rules cleared this' are different warrants and consumers may want to weigh them differently.",
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

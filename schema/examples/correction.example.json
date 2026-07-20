@@ -1,0 +1,15 @@
+{
+  "claim_id": "clm_01K0A2Z6RMTH7N4J9W8G5A2M2Q",
+  "corrected_value": "magnitude 6.4",
+  "correction_type": "quantity",
+  "data_status": "fixture",
+  "event_id": "evt_01K0A2Z6RMTH7N4J9W8G5A2M1P",
+  "evidence_urls": [
+    "https://vgi.example/bulletins/2026-07-19-magnitude-revision"
+  ],
+  "id": "cor_01K0A2Z6RMTH7N4J9W8G5A2M9Y",
+  "previous_value": "magnitude 6.1",
+  "published_at": "2026-07-19T18:37:44Z",
+  "reason": "The Valdenian Geological Institute revised the preliminary magnitude upward after reprocessing regional station data.",
+  "schema_version": "0.1.0"
+}

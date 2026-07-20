@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ranking.schema.json",
+  "title": "GIT News ranking",
+  "description": "One published ranking file: rankings/global.json, or rankings/<topic>.json.\n\nThis is where time lives. Events carry time-INDEPENDENT importance; rankings carry freshness and rank_score, which decay (BUILD_PLAN 2.8). That split is what makes ADR-0006 work: rankings are regenerated wholesale on every build, so churn is expected and contained here, while the durable event record stays byte-stable and the diff keeps meaning something.\n\n  freshness  = 2^(-age_hours / 36)\n  rank_score = clamp(importance * (0.6 + 0.4 * freshness), 0, 1)\n\nBoth the weights and the per-event component breakdown are published, because 'No opaque ranking state' (README line 77) is a claim this file either substantiates or falsifies. A consumer can recompute every rank_score in it from the events alone.\n\nSort order, which JSON Schema cannot express: rank ascending, which is rank_score descending, then last_updated descending, then id ascending. Engagement metrics are never inputs (guide 14.1).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "build_id",
+    "data_status",
+    "entries",
+    "generated_at",
+    "profile",
+    "schema_version",
+    "weights"
+  ],
+  "properties": {
+    "schema_version": { "$ref": "common.defs.json#/$defs/SchemaVersion" },
+
+    "generated_at": {
+      "description": "The build time. Every freshness value in this file is computed against it, so a reader can reproduce them exactly rather than approximately.",
+      "$ref": "common.defs.json#/$defs/Timestamp"
+    },
+
+    "build_id": { "$ref": "common.defs.json#/$defs/BuildId" },
+
+    "data_status": { "$ref": "common.defs.json#/$defs/DataStatus" },
+
+    "profile": {
+      "description": "Which weighting profile produced this file. A development can rank highly in `science` without appearing near the top of `global` (README line 498), so the profile has to travel with the scores or they are not interpretable.",
+      "$ref": "common.defs.json#/$defs/RankingProfile"
+    },
+
+    "weights": {
+      "description": "The weights actually used for this file, not a pointer to documentation. Published inline so a ranking can be audited against the weights that produced it even after the profile is later changed -- a ranking that referenced a mutable weights document would become unverifiable the moment that document moved.",
+      "$ref": "common.defs.json#/$defs/FeatureWeights"
+    },
+
+    "entries": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/RankingEntry" },
+      "uniqueItems": true
+    }
+  },
+
+  "$defs": {
+    "RankingEntry": {
+      "title": "RankingEntry",
+      "description": "One ranked event. Carries enough to render a ranked list without opening any event file, and enough to verify the arithmetic that produced its position.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "components",
+        "confidence",
+        "event_id",
+        "freshness",
+        "headline",
+        "importance",
+        "path",
+        "rank",
+        "rank_score"
+      ],
+      "properties": {
+        "event_id": { "$ref": "common.defs.json#/$defs/EventId" },
+
+        "rank": {
+          "description": "Position in this file, 1-based and dense. Stored rather than left implicit in array order so that a single extracted entry -- a webhook body, a log line, an `explain-rank` output -- still states where it sat.",
+          "type": "integer",
+          "minimum": 1
+        },
+
+        "rank_score": {
+          "description": "clamp(importance * (0.6 + 0.4 * freshness), 0, 1). The floor of 0.6 means freshness can depress a score by at most 40%: a day-old major event still outranks a brand-new trivial one, which is the whole difference between this and a reverse-chronological list.",
+          "$ref": "common.defs.json#/$defs/Score"
+        },
+
+        "importance": {
+          "description": "Copied from the event unchanged. Time-independent.",
+          "$ref": "common.defs.json#/$defs/Score"
+        },
+
+        "freshness": {
+          "description": "2^(-age_hours / 36), where age is generated_at minus the event's last_updated. A 36-hour half-life: a full day of news cycle before a story loses half its recency weight. Exists only here -- storing it on the event would rewrite every event on every batch (ADR-0006).",
+          "$ref": "common.defs.json#/$defs/Score"
+        },
+
+        "confidence": {
+          "description": "Copied from the event. Present because the confidence penalty is already folded into importance, and a reader comparing two adjacent ranks needs to see why.",
+          "$ref": "common.defs.json#/$defs/Score"
+        },
+
+        "headline": { "type": "string", "minLength": 1, "maxLength": 300 },
+
+        "path": { "$ref": "common.defs.json#/$defs/EventPath" },
+
+        "components": {
+          "description": "The breakdown `gitnews explain-rank` prints (README lines 500-514). Each feature contributes weight x feature; the two penalties contribute negative values, which is why these are Contribution (-1..1) and not Score (0..1). Sums to the event's importance before clamping.",
+          "$ref": "common.defs.json#/$defs/RankingComponents"
+        }
+      }
+    }
+  }
+}

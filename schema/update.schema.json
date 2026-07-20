@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "update.schema.json",
+  "title": "GIT News update manifest",
+  "description": "The manifest for one published batch, stored beside the commit at updates/YYYY/MM/DD/HHMM.jsonl (guide 16.5, README line 384). This is the authoritative record of what changed -- an event's last_change_type is a derived cache of it (ADR-0007).\n\nIt is the object the entire product rests on: an agent that pulls only the latest diff reads this file and must be able to reconstruct exactly what moved in the world. Everything about its shape follows from that.\n\nAll eleven arrays are required and are emitted even when empty. An omitted empty array would make the manifest's shape depend on its content, so a change type occurring for the first time would appear in the diff as an inserted line rather than a populated one, and a consumer indexing by key would have to distinguish 'nothing happened' from 'this field does not exist'.\n\nTen of the arrays are ChangeType members. `removed` is the eleventh and is deliberately NOT a change type: an event leaving the active window says nothing changed about the event, only about the window. It maps to the commit symbol `-` and contributes to no change-type count (BUILD_PLAN 2.5).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "added",
+    "base_commit",
+    "build_id",
+    "commit",
+    "confirmed",
+    "corrected",
+    "counts",
+    "data_status",
+    "id",
+    "merged",
+    "metadata_only",
+    "modified",
+    "published_at",
+    "rank_changed",
+    "removed",
+    "retracted",
+    "schema_version",
+    "split",
+    "superseded"
+  ],
+  "properties": {
+    "id": { "$ref": "common.defs.json#/$defs/UpdateId" },
+
+    "published_at": {
+      "description": "The build time this batch was published at. An input to the publisher, never read from the clock inside it (BUILD_PLAN 2.3, guide 16.2).",
+      "$ref": "common.defs.json#/$defs/Timestamp"
+    },
+
+    "base_commit": {
+      "description": "The commit this batch was computed against, or null for the first publication into an empty repository. Nullable rather than omitted so a consumer can distinguish 'first ever build' from 'field missing'.",
+      "anyOf": [
+        { "$ref": "common.defs.json#/$defs/CommitSha" },
+        { "type": "null" }
+      ]
+    },
+
+    "commit": {
+      "description": "The commit that contains this batch, or null.\n\nNull is the normal state on disk, not an error: the manifest is one of the files being committed, so its own commit hash does not exist when it is written -- writing it would change the tree and therefore the hash. Consumers reading the manifest out of Git already know the commit from Git. It is populated only when the manifest is republished out-of-band, such as in a webhook payload.",
+      "anyOf": [
+        { "$ref": "common.defs.json#/$defs/CommitSha" },
+        { "type": "null" }
+      ]
+    },
+
+    "build_id": {
+      "description": "The build that produced this batch. Matches provenance.build_id on every event it touched, so a bad build is traceable to every artifact it wrote.",
+      "$ref": "common.defs.json#/$defs/BuildId"
+    },
+
+    "added": {
+      "description": "Newly identified events entering the public feed. Commit symbol `+`.",
+      "type": "array",
+      "items": { "$ref": "common.defs.json#/$defs/EventId" },
+      "uniqueItems": true
+    },
+    "modified": {
+      "description": "Material information changed. Commit symbol `~`.",
+      "type": "array",
+      "items": { "$ref": "common.defs.json#/$defs/EventId" },
+      "uniqueItems": true
+    },
+    "confirmed": {
+      "description": "Previously developing information met the confirmation thresholds (BUILD_PLAN 2.7). Commit symbol `~`.",
+      "type": "array",
+      "items": { "$ref": "common.defs.json#/$defs/EventId" },
+      "uniqueItems": true
+    },
+    "corrected": {
+      "description": "A factual field or claim was corrected. Commit symbol `!` -- corrections are surfaced at the same weight as retractions because a consumer that acted on the wrong value needs to notice.",
+      "type": "array",
+      "items": { "$ref": "common.defs.json#/$defs/EventId" },
+      "uniqueItems": true
+    },
+    "superseded": {
+      "description": "A newer event replaced this one. Commit symbol `~`.",
+      "type": "array",
+      "items": { "$ref": "common.defs.json#/$defs/EventId" },
+      "uniqueItems": true
+    },
+    "merged": {
+      "description": "Duplicate event clusters were consolidated. Commit symbol `~`.",
+      "type": "array",
+      "items": { "$ref": "common.defs.json#/$defs/EventId" },
+      "uniqueItems": true
+    },
+    "split": {
+      "description": "One event was separated into several. Commit symbol `~`.",
+      "type": "array",
+      "items": { "$ref": "common.defs.json#/$defs/EventId" },
+      "uniqueItems": true
+    },
+    "retracted": {
+      "description": "The event was withdrawn. Commit symbol `!`. The event file remains -- retraction is a status, not a deletion (ADR-0008).",
+      "type": "array",
+      "items": { "$ref": "common.defs.json#/$defs/EventId" },
+      "uniqueItems": true
+    },
+    "rank_changed": {
+      "description": "Stored importance moved by at least 0.01. Below that threshold the event is not rewritten at all, which is what keeps ranking churn out of the diff. Commit symbol `~`.",
+      "type": "array",
+      "items": { "$ref": "common.defs.json#/$defs/EventId" },
+      "uniqueItems": true
+    },
+    "metadata_only": {
+      "description": "Non-substantive metadata changed. Recorded here but contributing to NO commit symbol: putting it in the subject line would imply material change where there is none, and the commit subject is what a human scans (BUILD_PLAN 2.5).",
+      "type": "array",
+      "items": { "$ref": "common.defs.json#/$defs/EventId" },
+      "uniqueItems": true
+    },
+    "removed": {
+      "description": "Left the active window. Not a change type -- a window transition. Commit symbol `-`. The event file and its history are untouched; only latest.* stops listing it.",
+      "type": "array",
+      "items": { "$ref": "common.defs.json#/$defs/EventId" },
+      "uniqueItems": true
+    },
+
+    "counts": {
+      "description": "Cardinality of each array above. Redundant with the arrays by construction, and carried anyway: a consumer deciding whether a batch is worth fetching in full reads counts alone, and the JSONL manifest is read one line at a time. The publication gate asserts counts[k] == len(arrays[k]).",
+      "$ref": "common.defs.json#/$defs/ChangeCounts"
+    },
+
+    "schema_version": { "$ref": "common.defs.json#/$defs/SchemaVersion" },
+    "data_status": { "$ref": "common.defs.json#/$defs/DataStatus" }
+  }
+}

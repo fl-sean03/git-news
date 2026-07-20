@@ -1,0 +1,82 @@
+{
+  "data_status": "fixture",
+  "generated_at": "2026-07-19T19:00:00Z",
+  "publishers": [
+    {
+      "access_method": "rss",
+      "country": "XA",
+      "homepage": "https://vpb.example/",
+      "id": "pub_01K0A2Z6RMTH7N4J9W8G5A2M5T",
+      "independence_group": "valdenia-public-broadcasting",
+      "last_policy_review": "2026-07-01T00:00:00Z",
+      "license": "CC-BY-4.0",
+      "name": "Valdenia Public Broadcasting",
+      "ownership_group": "valdenia-public-broadcasting",
+      "reliability_tier": "A",
+      "robots_policy": "https://vpb.example/robots.txt",
+      "terms_url": "https://vpb.example/terms"
+    },
+    {
+      "access_method": "api",
+      "country": "XB",
+      "homepage": "https://mws.example/",
+      "id": "pub_01K0A2Z6RMTH7N4J9W8G5A2M6V",
+      "independence_group": "meridian-wire-service",
+      "last_policy_review": "2026-07-01T00:00:00Z",
+      "license": "publisher-terms",
+      "name": "Meridian Wire Service",
+      "ownership_group": "meridian-wire-service",
+      "reliability_tier": "A",
+      "terms_url": "https://mws.example/terms"
+    },
+    {
+      "access_method": "rss",
+      "country": "XC",
+      "homepage": "https://kc.example/",
+      "id": "pub_01K0A2Z6RMTH7N4J9W8G5A2P03",
+      "independence_group": "kestrel-chronicle",
+      "last_policy_review": "2026-07-01T00:00:00Z",
+      "name": "The Kestrel Chronicle",
+      "ownership_group": "kestrel-chronicle",
+      "reliability_tier": "B",
+      "robots_policy": "https://kc.example/robots.txt"
+    },
+    {
+      "access_method": "sitemap",
+      "country": "XB",
+      "homepage": "https://cns.example/",
+      "id": "pub_01K0A2Z6RMTH7N4J9W8G5A2P04",
+      "independence_group": "continental-news-syndicate",
+      "last_policy_review": "2026-07-01T00:00:00Z",
+      "name": "Continental News Syndicate",
+      "ownership_group": "continental-news-group",
+      "reliability_tier": "B",
+      "robots_policy": "https://cns.example/robots.txt"
+    },
+    {
+      "access_method": "atom",
+      "country": "XB",
+      "homepage": "https://tsw.example/",
+      "id": "pub_01K0A2Z6RMTH7N4J9W8G5A2P05",
+      "independence_group": "trade-signal-weekly",
+      "last_policy_review": "2026-07-01T00:00:00Z",
+      "name": "Trade Signal Weekly",
+      "ownership_group": "trade-signal-weekly",
+      "reliability_tier": "C",
+      "terms_url": "https://tsw.example/terms"
+    },
+    {
+      "access_method": "json_feed",
+      "country": "XC",
+      "homepage": "https://ow.example/",
+      "id": "pub_01K0A2Z6RMTH7N4J9W8G5A2P06",
+      "independence_group": "openwire-aggregator",
+      "last_policy_review": "2026-07-01T00:00:00Z",
+      "license": "unknown",
+      "name": "Openwire Aggregator",
+      "ownership_group": "openwire-aggregator",
+      "reliability_tier": "D"
+    }
+  ],
+  "schema_version": "0.1.0"
+}

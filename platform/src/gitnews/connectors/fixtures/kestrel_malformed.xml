@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Synthetic fixture. The Kestrel Chronicle does not exist; kestrel.example is an RFC 2606
+  reserved domain and cannot resolve. See docs/SOURCES.md section 9.
+
+  NOT well-formed: <item> below is never closed and </channel> arrives while it is still
+  open. The connector must raise ParseError with the feed identified, and must not raise
+  HostileFeedError, because a publisher shipping broken XML is a bug worth retrying, not an
+  attack, and conflating the two would bury real attacks in routine noise.
+-->
+<rss version="2.0">
+  <channel>
+    <title>The Kestrel Chronicle</title>
+    <link>https://kestrel.example/</link>
+    <description>Islands news.</description>
+    <item>
+      <title>Kestrel Port Authority publishes berth assessment</title>
+      <link>https://kestrel.example/2026/07/18/berth-assessment</link>
+      <pubDate>Sat, 18 Jul 2026 10:00:00 GMT</pubDate>
+  </channel>
+</rss>

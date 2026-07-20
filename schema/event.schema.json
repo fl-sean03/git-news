@@ -1,0 +1,175 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "event.schema.json",
+  "title": "GIT News event",
+  "description": "The primary object: a durable record of a real-world development. An article is evidence; the event is the thing (README line 59).\n\nThree fields from the README's sketch are deliberately absent, and additionalProperties:false makes their absence enforceable rather than advisory:\n\n  - `freshness` -- decays with wall-clock time. Stored on the event it would either make builds non-deterministic (violating guide 16.2) or rewrite every event on every 5-minute batch, so every event appears `modified` in every diff, destroying the diff as a signal. It is computed into rankings/*.json instead. (ADR-0006)\n  - `change_type` -- describes a transition, not a durable object; `\"change_type\": \"added\"` is meaningless on version 7. Only the derived cache `last_change_type` lives here; the update manifest is authoritative. (ADR-0007)\n  - `retracted` -- `status: \"retracted\"` already says this. Three representations of one fact drift. (ADR-0008)\n\nSort order for every array is declared in docs/DATA_MODEL.md; no array is ever emitted in insertion order (BUILD_PLAN 2.3).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "claims",
+    "confidence",
+    "data_status",
+    "entities",
+    "first_seen",
+    "headline",
+    "id",
+    "importance",
+    "independent_source_count",
+    "last_updated",
+    "locations",
+    "provenance",
+    "schema_version",
+    "sources",
+    "status",
+    "summary",
+    "topics",
+    "version"
+  ],
+  "properties": {
+    "$schema": {
+      "title": "Schema pointer",
+      "description": "Optional editor hint. Permitted because the README's canonical event example (line 292) carries a relative pointer to this file, and under additionalProperties:false an undeclared `$schema` would make the README's own example invalid. Never authoritative: validation is performed against schema/event.schema.json regardless of what a record claims here.",
+      "type": "string",
+      "maxLength": 2048
+    },
+
+    "id": { "$ref": "common.defs.json#/$defs/EventId" },
+
+    "version": {
+      "description": "Increments on every material change. `metadata_only` changes do not increment it -- otherwise a version bump would stop meaning 'something you care about moved'.",
+      "$ref": "common.defs.json#/$defs/Version"
+    },
+
+    "slug": {
+      "description": "Non-identifying human-readable handle. Explicitly not part of identity: headlines change, and a slug derived from one would change with it (guide 8.2, ADR-0003).",
+      "$ref": "common.defs.json#/$defs/Slug"
+    },
+
+    "headline": {
+      "description": "Bounded because source-derived text is hostile input (guide 24): an unbounded headline is a rendering and denial-of-service surface in every downstream consumer.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+    },
+
+    "summary": {
+      "description": "Original summary, not republished article text. GIT News does not redistribute full copyrighted articles (README line 789).",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+
+    "status": { "$ref": "common.defs.json#/$defs/EventStatus" },
+
+    "first_seen": {
+      "description": "When this event first entered the ledger. Immutable: it determines the file path (guide 17.2), so changing it would move the file and misreport an update as a delete plus an add.",
+      "$ref": "common.defs.json#/$defs/Timestamp"
+    },
+
+    "last_updated": {
+      "description": "When this event last changed materially. This is the durable time signal the event carries; freshness is derived from it at render time (ADR-0006).",
+      "$ref": "common.defs.json#/$defs/Timestamp"
+    },
+
+    "published_at": {
+      "description": "When the build that produced this revision published it. Distinct from last_updated: a batch can publish a change some seconds after it was determined.",
+      "$ref": "common.defs.json#/$defs/Timestamp"
+    },
+
+    "importance": {
+      "description": "Time-INDEPENDENT consequence score, clamp(sum(w_i * f_i) - penalties, 0, 1) (BUILD_PLAN 2.8). Time-independence is what makes ADR-0006 work: the durable record stays stable while the ranked view decays. Rewritten only when it moves by at least 0.01.",
+      "$ref": "common.defs.json#/$defs/Score"
+    },
+
+    "confidence": {
+      "description": "round(0.7 * mean(core claim confidences) + 0.3 * min(core claim confidences), 3); 0.0 when there are no core claims. Weighting the minimum keeps one weak core claim visible instead of averaged away (guide 12.4).",
+      "$ref": "common.defs.json#/$defs/Score"
+    },
+
+    "topics": {
+      "description": "At least one topic is required: topics select ranking profiles and route webhook subscriptions, so a topicless event would be absent from every filtered feed while still appearing in the ledger -- invisible in exactly the places consumers look.",
+      "type": "array",
+      "items": { "$ref": "common.defs.json#/$defs/Topic" },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+
+    "entities": {
+      "description": "May be empty: not every event has a resolvable named participant, and an empty array is honest where a fabricated entity is not. Sorted by id.",
+      "type": "array",
+      "items": { "$ref": "common.defs.json#/$defs/Entity" },
+      "uniqueItems": true
+    },
+
+    "locations": {
+      "description": "ISO codes only; display names live in entities[] (ADR-0004). May be empty -- an event can be genuinely non-geographic.",
+      "type": "array",
+      "items": { "$ref": "common.defs.json#/$defs/Iso3166" },
+      "uniqueItems": true
+    },
+
+    "claims": {
+      "description": "May be empty. A `signal` can exist before extraction has produced anything assertable, and BUILD_PLAN 2.7 explicitly defines confidence for the no-core-claims case as 0.0 rather than treating it as impossible. Sorted by id.",
+      "type": "array",
+      "items": { "$ref": "claim.schema.json#/$defs/EmbeddedClaim" },
+      "uniqueItems": true
+    },
+
+    "sources": {
+      "description": "The source documents this event was built from. At least one is required: an event with no evidence is an assertion, and this ledger does not make assertions. Source documents, not publishers -- publisher_id points into sources/registry.json (ADR-0009). Sorted by id.",
+      "type": "array",
+      "items": { "$ref": "source.schema.json#/$defs/EmbeddedSource" },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+
+    "independent_source_count": {
+      "description": "Derived, never authored: the number of distinct independence_group values among sources that support at least one claim. Ten syndicated copies of one wire report count once (README line 416).",
+      "$ref": "common.defs.json#/$defs/Count"
+    },
+
+    "last_change_type": {
+      "description": "Cached copy of this event's most recent transition, for consumers reading a single event file. Derived convenience only -- the update manifest is authoritative (ADR-0007).",
+      "$ref": "common.defs.json#/$defs/ChangeType"
+    },
+
+    "supersedes": {
+      "description": "The event this one replaced, or null. Explicit null rather than an omitted key so the object shape is constant across events.",
+      "$ref": "common.defs.json#/$defs/NullableEventId"
+    },
+
+    "superseded_by": {
+      "description": "The event that replaced this one, or null. A superseded event is never deleted -- history over overwrite (README line 913).",
+      "$ref": "common.defs.json#/$defs/NullableEventId"
+    },
+
+    "merged_from": {
+      "description": "Events consolidated into this one. The merged-away events keep their IDs and point here via superseded_by, so a consumer holding an old ID can always follow the chain forward.",
+      "type": "array",
+      "items": { "$ref": "common.defs.json#/$defs/EventId" },
+      "uniqueItems": true
+    },
+
+    "split_into": {
+      "description": "Events this one was separated into.",
+      "type": "array",
+      "items": { "$ref": "common.defs.json#/$defs/EventId" },
+      "uniqueItems": true
+    },
+
+    "language": { "$ref": "common.defs.json#/$defs/LanguageTag" },
+
+    "resolution_note": {
+      "description": "Why an event reached `resolved`, `dismissed` or `retracted`. Present on terminal states so the record explains itself without requiring a reader to reconstruct the reason from the diff.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000
+    },
+
+    "ranking_hints": { "$ref": "common.defs.json#/$defs/RankingHints" },
+
+    "schema_version": { "$ref": "common.defs.json#/$defs/SchemaVersion" },
+    "provenance": { "$ref": "common.defs.json#/$defs/Provenance" },
+    "data_status": { "$ref": "common.defs.json#/$defs/DataStatus" }
+  }
+}

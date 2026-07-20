@@ -1,0 +1,74 @@
+name: validate
+
+# Guide §26.2 sets the target "zero invalid-schema commits", and the README states that
+# "Published files are validated against their JSON Schemas before commit. Invalid artifacts
+# cannot enter the main branch." This workflow is what makes that true rather than aspirational.
+#
+# There is deliberately no publish.yml. The README's build badge points at one, and a green
+# badge for a publisher that has never published would be a lie. It gets created when the
+# publisher actually runs against real sources.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e "platform[dev]"
+
+      - name: Validate public schemas load and compile
+        run: |
+          python -c "
+          from gitnews.schemas import iter_schema_names, validator_for
+          names = iter_schema_names()
+          assert names, 'no schemas found'
+          for n in names:
+              validator_for(n)
+              print('ok', n)
+          "
+
+      - name: Validate every schema example
+        run: python platform/scripts/validate_examples.py
+
+      - name: Test suite
+        # PYTHONHASHSEED is pinned to 0 here and varied inside the adversarial suite,
+        # so a hash-ordering dependency shows up as a test failure rather than as flake.
+        env:
+          PYTHONHASHSEED: "0"
+        run: cd platform && python -m pytest -q
+
+      - name: Determinism gate (Phase 1 exit criterion)
+        # Runs the golden byte-comparison and the end-to-end publication loop -- the two
+        # suites that actually assert the Phase 1 gate.
+        #
+        # This previously read `-m golden tests/end_to_end`, which is an empty intersection:
+        # the `golden` marker lives in tests/golden, so the step named for the exit criterion
+        # collected zero tests on every run. A gate that selects nothing reports success for
+        # the same reason a broken smoke alarm is quiet. `--strict-markers` makes a typo'd or
+        # renamed marker a hard error instead of a silent deselection, so the class of bug
+        # cannot recur; `-p no:randomly` keeps collection order fixed.
+        run: |
+          cd platform
+          python -m pytest -q --strict-markers -p no:randomly \
+            tests/golden tests/end_to_end
+          echo "--- confirming the gate actually selected tests ---"
+          python -m pytest -q --collect-only tests/golden tests/end_to_end \
+            | tail -1 | grep -qE '[0-9]+ tests? collected' \
+            || { echo "FAIL: determinism gate collected no tests"; exit 1; }

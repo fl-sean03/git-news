@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gitnews-platform"
+version = "0.1.0"
+description = "GIT News platform: ingestion, event intelligence, and the deterministic Git publisher."
+requires-python = ">=3.12"
+dependencies = [
+    "jsonschema>=4.20",
+    "typer>=0.12",
+    "defusedxml>=0.7",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+gitnews = "gitnews.cli.main:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+gitnews = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+filterwarnings = ["ignore::DeprecationWarning"]
+markers = [
+    "golden: asserts exact bytes of public artifacts",
+    "adversarial: hostile-input and invariant-violation tests",
+    "e2e: full publish -> commit -> CLI reconstruction loop",
+]

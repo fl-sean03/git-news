@@ -1,0 +1,32 @@
+{
+  "data_status": "fixture",
+  "generated_at": "2026-07-19T19:00:00Z",
+  "publishers": [
+    {
+      "access_method": "rss",
+      "country": "XA",
+      "homepage": "https://vpb.example/",
+      "id": "pub_01K0A2Z6RMTH7N4J9W8G5A2M5T",
+      "independence_group": "valdenia-public-broadcasting",
+      "last_policy_review": "2026-07-01T00:00:00Z",
+      "license": "CC-BY-4.0",
+      "name": "Valdenia Public Broadcasting",
+      "ownership_group": "valdenia-public-broadcasting",
+      "reliability_tier": "A",
+      "robots_policy": "https://vpb.example/robots.txt",
+      "terms_url": "https://vpb.example/terms"
+    },
+    {
+      "access_method": "rss",
+      "country": "XB",
+      "homepage": "https://mws.example/",
+      "id": "pub_01K0A2Z6RMTH7N4J9W8G5A2M6V",
+      "independence_group": "meridian-wire-service",
+      "last_policy_review": "2026-07-01T00:00:00Z",
+      "name": "Meridian Wire Service",
+      "ownership_group": "meridian-wire-service",
+      "reliability_tier": "A"
+    }
+  ],
+  "schema_version": "0.1.0"
+}

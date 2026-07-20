@@ -1,0 +1,15 @@
+{
+  "claim_id": "clm_01K0A2Z6RMTH7N4J9W8G5A2C05",
+  "corrected_value": "The revised schedule covers 51 equipment categories.",
+  "correction_type": "quantity",
+  "data_status": "fixture",
+  "event_id": "evt_01K0A2Z6RMTH7N4J9W8G5A2E02",
+  "evidence_urls": [
+    "https://mws.example/wire/2026/07/19/ministry-controlled-equipment-schedule"
+  ],
+  "id": "cor_01K0A2Z6RMTH7N4J9W8G5A2X01",
+  "previous_value": "The revised schedule covers 43 equipment categories.",
+  "published_at": "2026-07-19T16:35:00Z",
+  "reason": "The ministry notice published after the initial wire report gives 51 categories. The wire report's figure of 43 omitted the multi-axis machining categories added in the same revision.",
+  "schema_version": "0.1.0"
+}

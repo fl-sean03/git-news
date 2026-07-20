@@ -1,0 +1,353 @@
+{
+  "build_id": "bld_01K0A2Z6RMTH7N4J9W8G5A2B06",
+  "corrections": [],
+  "data_status": "fixture",
+  "events": [
+    {
+      "claims": [
+        {
+          "claim_type": "policy_change",
+          "confidence": 0.96,
+          "core": true,
+          "evidence": [
+            {
+              "quote": "The Meridian Ministry of Trade published a revised controlled-equipment export schedule on Sunday.",
+              "source_id": "src_01K0A2Z6RMTH7N4J9W8G5A2D05",
+              "span_hash": "sha256-16:fcb7430eb6070822",
+              "stance": "supports"
+            },
+            {
+              "source_id": "src_01K0A2Z6RMTH7N4J9W8G5A2D06",
+              "span_hash": "sha256-16:89b8586df94b457c",
+              "stance": "supports"
+            },
+            {
+              "source_id": "src_01K0A2Z6RMTH7N4J9W8G5A2D07",
+              "span_hash": "sha256-16:e06215b9eff2c4e3",
+              "stance": "supports"
+            },
+            {
+              "source_id": "src_01K0A2Z6RMTH7N4J9W8G5A2D10",
+              "span_hash": "sha256-16:ec3000ff8470ea80",
+              "stance": "supports"
+            }
+          ],
+          "extractor_version": "claims-0.1.0",
+          "first_seen": "2026-07-19T15:10:00Z",
+          "human_reviewed": false,
+          "id": "clm_01K0A2Z6RMTH7N4J9W8G5A2C04",
+          "last_evaluated": "2026-07-19T17:40:00Z",
+          "ruleset_version": "v1",
+          "status": "verified",
+          "text": "The Meridian Ministry of Trade revised its controlled-equipment export schedule."
+        },
+        {
+          "claim_type": "quantity",
+          "confidence": 0.92,
+          "core": true,
+          "evidence": [
+            {
+              "quote": "The revised controlled-equipment schedule covers 51 equipment categories.",
+              "source_id": "src_01K0A2Z6RMTH7N4J9W8G5A2D07",
+              "span_hash": "sha256-16:e83ef735853adc93",
+              "stance": "supports"
+            },
+            {
+              "quote": "Operators are reviewing all 51 controlled categories in the revised schedule.",
+              "source_id": "src_01K0A2Z6RMTH7N4J9W8G5A2D10",
+              "span_hash": "sha256-16:c2fe32daabc11f4a",
+              "stance": "supports"
+            }
+          ],
+          "extractor_version": "claims-0.1.0",
+          "first_seen": "2026-07-19T15:10:00Z",
+          "human_reviewed": false,
+          "id": "clm_01K0A2Z6RMTH7N4J9W8G5A2C05",
+          "last_evaluated": "2026-07-19T17:40:00Z",
+          "ruleset_version": "v1",
+          "status": "verified",
+          "text": "The revised schedule covers 51 equipment categories."
+        },
+        {
+          "claim_type": "quantity",
+          "confidence": 0.45,
+          "core": false,
+          "evidence": [
+            {
+              "source_id": "src_01K0A2Z6RMTH7N4J9W8G5A2D07",
+              "span_hash": "sha256-16:e06215b9eff2c4e3",
+              "stance": "supports"
+            },
+            {
+              "quote": "Adding secondary and transhipment endorsements brings the number to roughly 1,200 firms.",
+              "source_id": "src_01K0A2Z6RMTH7N4J9W8G5A2D08",
+              "span_hash": "sha256-16:1330a6b14194a7b0",
+              "stance": "contradicts"
+            }
+          ],
+          "extractor_version": "claims-0.1.0",
+          "first_seen": "2026-07-19T16:35:00Z",
+          "human_reviewed": false,
+          "id": "clm_01K0A2Z6RMTH7N4J9W8G5A2C06",
+          "last_evaluated": "2026-07-19T17:40:00Z",
+          "ruleset_version": "v1",
+          "status": "proposed",
+          "text": "Approximately 900 Meridian exporters hold licences affected by the revision."
+        }
+      ],
+      "confidence": 0.934,
+      "data_status": "fixture",
+      "entities": [
+        {
+          "id": "geo-xb",
+          "name": "Meridia",
+          "type": "country"
+        },
+        {
+          "id": "org-aurelian-dynamics",
+          "name": "Aurelian Dynamics",
+          "type": "organization"
+        },
+        {
+          "id": "org-meridian-ministry-of-trade",
+          "name": "Meridian Ministry of Trade",
+          "type": "organization"
+        },
+        {
+          "id": "org-northwind-semiconductor",
+          "name": "Northwind Semiconductor",
+          "type": "organization"
+        }
+      ],
+      "first_seen": "2026-07-19T15:10:00Z",
+      "headline": "Meridian Ministry of Trade revises export licensing for precision machining equipment",
+      "id": "evt_01K0A2Z6RMTH7N4J9W8G5A2E02",
+      "importance": 0.454,
+      "independent_source_count": 2,
+      "language": "en",
+      "last_change_type": "merged",
+      "last_updated": "2026-07-19T17:40:00Z",
+      "locations": [
+        "XB"
+      ],
+      "merged_from": [
+        "evt_01K0A2Z6RMTH7N4J9W8G5A2E03"
+      ],
+      "provenance": {
+        "build_id": "bld_01K0A2Z6RMTH7N4J9W8G5A2B06",
+        "code_version": "0.1.0",
+        "ruleset_version": "v1",
+        "schema_version": "0.1.0"
+      },
+      "published_at": "2026-07-19T17:40:00Z",
+      "ranking_hints": {
+        "affected_population": 0.28,
+        "duplication_ratio": 0.4,
+        "economic_consequence": 0.74,
+        "escalation_potential": 0.3,
+        "geographic_scope": 0.42,
+        "institutional_consequence": 0.66,
+        "irreversibility": 0.35,
+        "novelty": 0.58,
+        "persistence": 0.46,
+        "policy_significance": 0.8,
+        "scientific_significance": 0.12,
+        "security_consequence": 0.4
+      },
+      "schema_version": "0.1.0",
+      "slug": "meridia-export-licensing-revision",
+      "sources": [
+        {
+          "content_hash": "sha256:5f86e19e2d1107eb945d0a07cb65901d7f585c8dc6b5a6845c37334728584f42",
+          "id": "src_01K0A2Z6RMTH7N4J9W8G5A2D05",
+          "independence_group": "meridian-wire-service",
+          "language": "en",
+          "published_at": "2026-07-19T15:02:00Z",
+          "publisher_id": "pub_01K0A2Z6RMTH7N4J9W8G5A2M6V",
+          "publisher_name": "Meridian Wire Service",
+          "reliability_tier": "A",
+          "retrieved_at": "2026-07-19T15:09:40Z",
+          "source_type": "primary_reporting",
+          "title": "Meridia revises export licensing for precision machining equipment",
+          "url": "https://mws.example/wire/2026/07/19/meridia-export-licensing"
+        },
+        {
+          "content_hash": "sha256:21fdd19424d6826a44adaaaa7057fbb564bd1a1be0e857472b72f353fa334c38",
+          "id": "src_01K0A2Z6RMTH7N4J9W8G5A2D06",
+          "independence_group": "meridian-wire-service",
+          "language": "en",
+          "published_at": "2026-07-19T16:20:00Z",
+          "publisher_id": "pub_01K0A2Z6RMTH7N4J9W8G5A2P04",
+          "publisher_name": "Continental News Syndicate",
+          "reliability_tier": "B",
+          "retrieved_at": "2026-07-19T16:31:07Z",
+          "source_type": "secondary_reporting",
+          "title": "Meridia revises export licensing for precision machining equipment",
+          "url": "https://cns.example/world/2026/07/19/meridia-export-licensing"
+        },
+        {
+          "content_hash": "sha256:45f2faa9e57e93cf25d07b2629cfa9d807127d3a122fa1904208d5295e996866",
+          "id": "src_01K0A2Z6RMTH7N4J9W8G5A2D07",
+          "independence_group": "meridian-wire-service",
+          "language": "en",
+          "published_at": "2026-07-19T16:26:00Z",
+          "publisher_id": "pub_01K0A2Z6RMTH7N4J9W8G5A2M6V",
+          "publisher_name": "Meridian Wire Service",
+          "reliability_tier": "A",
+          "retrieved_at": "2026-07-19T16:33:52Z",
+          "source_type": "press_release",
+          "title": "Ministry of Trade notice: revised controlled-equipment schedule",
+          "url": "https://mws.example/wire/2026/07/19/ministry-controlled-equipment-schedule"
+        },
+        {
+          "content_hash": "sha256:8c7d7844f62a893d55f8822e482b614d74408a668f2bfae5f99472d71d247abe",
+          "id": "src_01K0A2Z6RMTH7N4J9W8G5A2D08",
+          "independence_group": "trade-signal-weekly",
+          "language": "en",
+          "published_at": "2026-07-19T16:29:00Z",
+          "publisher_id": "pub_01K0A2Z6RMTH7N4J9W8G5A2P05",
+          "publisher_name": "Trade Signal Weekly",
+          "reliability_tier": "C",
+          "retrieved_at": "2026-07-19T16:34:05Z",
+          "source_type": "expert_analysis",
+          "title": "How many Meridian exporters are actually affected?",
+          "url": "https://tsw.example/analysis/2026/07/19/meridia-licensing-exposure"
+        },
+        {
+          "content_hash": "sha256:9cc986f35acbb0141fb8ac3c977212736486347bb84987e3816da3825e4edd57",
+          "id": "src_01K0A2Z6RMTH7N4J9W8G5A2D10",
+          "independence_group": "kestrel-chronicle",
+          "language": "en",
+          "published_at": "2026-07-19T17:24:00Z",
+          "publisher_id": "pub_01K0A2Z6RMTH7N4J9W8G5A2P03",
+          "publisher_name": "The Kestrel Chronicle",
+          "reliability_tier": "B",
+          "retrieved_at": "2026-07-19T17:35:29Z",
+          "source_type": "primary_reporting",
+          "title": "Kestrel transhipment operators weigh Meridian licensing changes",
+          "url": "https://kc.example/2026/07/19/kestrel-transhipment-meridian-licensing"
+        }
+      ],
+      "split_into": [],
+      "status": "confirmed",
+      "summary": "The Meridian Ministry of Trade published a revised controlled-equipment export schedule covering 51 equipment categories, expanding licensing requirements for precision machining equipment from 1 August 2026. Kestrel Islands transhipment operators expect additional documentation.",
+      "superseded_by": null,
+      "supersedes": null,
+      "topics": [
+        "business",
+        "politics"
+      ],
+      "version": 3
+    },
+    {
+      "claims": [
+        {
+          "claim_type": "policy_change",
+          "confidence": 0.52,
+          "core": true,
+          "evidence": [
+            {
+              "source_id": "src_01K0A2Z6RMTH7N4J9W8G5A2D06",
+              "span_hash": "sha256-16:89b8586df94b457c",
+              "stance": "supports"
+            }
+          ],
+          "extractor_version": "claims-0.1.0",
+          "first_seen": "2026-07-19T16:35:00Z",
+          "human_reviewed": false,
+          "id": "clm_01K0A2Z6RMTH7N4J9W8G5A2C07",
+          "last_evaluated": "2026-07-19T17:40:00Z",
+          "ruleset_version": "v1",
+          "status": "proposed",
+          "text": "Meridia updated the list of equipment categories requiring an export licence."
+        }
+      ],
+      "confidence": 0.52,
+      "data_status": "fixture",
+      "entities": [
+        {
+          "id": "geo-xb",
+          "name": "Meridia",
+          "type": "country"
+        },
+        {
+          "id": "org-meridian-ministry-of-trade",
+          "name": "Meridian Ministry of Trade",
+          "type": "organization"
+        }
+      ],
+      "first_seen": "2026-07-19T16:35:00Z",
+      "headline": "Meridia updates controlled equipment schedule",
+      "id": "evt_01K0A2Z6RMTH7N4J9W8G5A2E03",
+      "importance": 0.316,
+      "independent_source_count": 1,
+      "language": "en",
+      "last_change_type": "superseded",
+      "last_updated": "2026-07-19T17:40:00Z",
+      "locations": [
+        "XB"
+      ],
+      "merged_from": [],
+      "provenance": {
+        "build_id": "bld_01K0A2Z6RMTH7N4J9W8G5A2B06",
+        "code_version": "0.1.0",
+        "ruleset_version": "v1",
+        "schema_version": "0.1.0"
+      },
+      "published_at": "2026-07-19T17:40:00Z",
+      "ranking_hints": {
+        "affected_population": 0.2,
+        "duplication_ratio": 0.0,
+        "economic_consequence": 0.6,
+        "escalation_potential": 0.22,
+        "geographic_scope": 0.35,
+        "institutional_consequence": 0.5,
+        "irreversibility": 0.3,
+        "novelty": 0.3,
+        "persistence": 0.15,
+        "policy_significance": 0.7,
+        "scientific_significance": 0.1,
+        "security_consequence": 0.3
+      },
+      "resolution_note": "Merged into evt_01K0A2Z6RMTH7N4J9W8G5A2E02. This cluster was built from a syndicated copy of the same wire report and did not describe a separate development.",
+      "schema_version": "0.1.0",
+      "slug": "meridia-controlled-equipment-schedule",
+      "sources": [
+        {
+          "content_hash": "sha256:21fdd19424d6826a44adaaaa7057fbb564bd1a1be0e857472b72f353fa334c38",
+          "id": "src_01K0A2Z6RMTH7N4J9W8G5A2D06",
+          "independence_group": "meridian-wire-service",
+          "language": "en",
+          "published_at": "2026-07-19T16:20:00Z",
+          "publisher_id": "pub_01K0A2Z6RMTH7N4J9W8G5A2P04",
+          "publisher_name": "Continental News Syndicate",
+          "reliability_tier": "B",
+          "retrieved_at": "2026-07-19T16:31:07Z",
+          "source_type": "secondary_reporting",
+          "title": "Meridia revises export licensing for precision machining equipment",
+          "url": "https://cns.example/world/2026/07/19/meridia-export-licensing"
+        }
+      ],
+      "split_into": [],
+      "status": "dismissed",
+      "summary": "A syndicated report described an update to Meridia's list of equipment categories requiring an export licence. The report was a copy of the Meridian Wire Service story already tracked as a separate event.",
+      "superseded_by": "evt_01K0A2Z6RMTH7N4J9W8G5A2E02",
+      "supersedes": null,
+      "topics": [
+        "business",
+        "politics"
+      ],
+      "version": 2
+    }
+  ],
+  "expected_change_types": {
+    "evt_01K0A2Z6RMTH7N4J9W8G5A2E02": "merged",
+    "evt_01K0A2Z6RMTH7N4J9W8G5A2E03": "superseded"
+  },
+  "name": "merged",
+  "published_at": "2026-07-19T17:40:00Z",
+  "removed": [],
+  "schema_version": "0.1.0",
+  "step": 6,
+  "summary": "Two clusters consolidate. The winner records merged_from, the loser records superseded_by, and the independent source count does not move because the absorbed document was a syndicated copy."
+}

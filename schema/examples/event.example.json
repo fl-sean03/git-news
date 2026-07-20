@@ -1,0 +1,119 @@
+{
+  "$schema": "../../../../../schema/event.schema.json",
+  "claims": [
+    {
+      "claim_type": "quantity",
+      "confidence": 0.94,
+      "core": true,
+      "evidence": [
+        {
+          "quote": "The institute recorded a magnitude 6.4 event in the Kestrel Basin at 17:41 UTC.",
+          "source_id": "src_01K0A2Z6RMTH7N4J9W8G5A2M3R",
+          "span_hash": "sha256-16:c736c13df21d2218",
+          "stance": "supports"
+        },
+        {
+          "source_id": "src_01K0A2Z6RMTH7N4J9W8G5A2M4S",
+          "span_hash": "sha256-16:d02e88ab37e655a8",
+          "stance": "supports"
+        }
+      ],
+      "extractor_version": "claims-0.1.0",
+      "first_seen": "2026-07-19T17:58:12Z",
+      "human_reviewed": false,
+      "id": "clm_01K0A2Z6RMTH7N4J9W8G5A2M2Q",
+      "last_evaluated": "2026-07-19T18:37:44Z",
+      "ruleset_version": "v1",
+      "status": "verified",
+      "text": "The Valdenian Geological Institute recorded a magnitude 6.4 earthquake in the Kestrel Basin."
+    }
+  ],
+  "confidence": 0.94,
+  "data_status": "fixture",
+  "entities": [
+    {
+      "id": "geo-xa",
+      "name": "Valdenia",
+      "type": "country"
+    },
+    {
+      "id": "org-valdenian-geological-institute",
+      "name": "Valdenian Geological Institute",
+      "type": "organization"
+    }
+  ],
+  "first_seen": "2026-07-19T17:58:12Z",
+  "headline": "Valdenian Geological Institute reports magnitude 6.4 earthquake in the Kestrel Basin",
+  "id": "evt_01K0A2Z6RMTH7N4J9W8G5A2M1P",
+  "importance": 0.483,
+  "independent_source_count": 2,
+  "language": "en",
+  "last_change_type": "confirmed",
+  "last_updated": "2026-07-19T18:37:44Z",
+  "locations": [
+    "XA",
+    "XA-KV"
+  ],
+  "provenance": {
+    "build_id": "bld_01K0A2Z6RMTH7N4J9W8G5A2M8X",
+    "code_version": "0.1.0",
+    "ruleset_version": "v1",
+    "schema_version": "0.1.0"
+  },
+  "published_at": "2026-07-19T19:00:00Z",
+  "ranking_hints": {
+    "affected_population": 0.62,
+    "duplication_ratio": 0.2,
+    "economic_consequence": 0.35,
+    "escalation_potential": 0.25,
+    "geographic_scope": 0.48,
+    "institutional_consequence": 0.55,
+    "irreversibility": 0.7,
+    "novelty": 0.8,
+    "persistence": 0.6,
+    "policy_significance": 0.3,
+    "scientific_significance": 0.9,
+    "security_consequence": 0.2
+  },
+  "schema_version": "0.1.0",
+  "slug": "valdenia-kestrel-basin-earthquake",
+  "sources": [
+    {
+      "content_hash": "sha256:3333628b7918f7ad61aa432b91c58cc9cdae9294b68c1d5c5cd441fe13191e9b",
+      "id": "src_01K0A2Z6RMTH7N4J9W8G5A2M3R",
+      "independence_group": "valdenia-public-broadcasting",
+      "language": "en",
+      "published_at": "2026-07-19T17:55:00Z",
+      "publisher_id": "pub_01K0A2Z6RMTH7N4J9W8G5A2M5T",
+      "publisher_name": "Valdenia Public Broadcasting",
+      "reliability_tier": "A",
+      "retrieved_at": "2026-07-19T17:58:12Z",
+      "source_type": "primary_reporting",
+      "title": "Institute records magnitude 6.4 event in the Kestrel Basin",
+      "url": "https://vpb.example/news/2026/07/19/kestrel-basin-earthquake"
+    },
+    {
+      "content_hash": "sha256:9abf0e7872a1b08222ce69d6301ce743ddbdf269ce53cc8eaaf8416af83e074d",
+      "id": "src_01K0A2Z6RMTH7N4J9W8G5A2M4S",
+      "independence_group": "meridian-wire-service",
+      "language": "en",
+      "published_at": "2026-07-19T18:12:00Z",
+      "publisher_id": "pub_01K0A2Z6RMTH7N4J9W8G5A2M6V",
+      "publisher_name": "Meridian Wire Service",
+      "reliability_tier": "A",
+      "retrieved_at": "2026-07-19T18:14:03Z",
+      "source_type": "primary_reporting",
+      "title": "Valdenia reports offshore earthquake; no damage reported at Kestrel ports",
+      "url": "https://mws.example/wire/2026/07/19/valdenia-offshore-earthquake"
+    }
+  ],
+  "status": "confirmed",
+  "summary": "The Valdenian Geological Institute reported a magnitude 6.4 earthquake in the Kestrel Basin, approximately 60 km off the western coast of Valdenia. The institute revised the preliminary magnitude upward from 6.1 after reprocessing regional station data. The Kestrel Port Authority reported no structural damage to port facilities.",
+  "superseded_by": null,
+  "supersedes": null,
+  "topics": [
+    "science",
+    "world"
+  ],
+  "version": 3
+}

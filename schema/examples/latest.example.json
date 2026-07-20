@@ -1,0 +1,62 @@
+{
+  "build_id": "bld_01K0A2Z6RMTH7N4J9W8G5A2M8X",
+  "counts": {
+    "by_status": {
+      "confirmed": 1,
+      "developing": 0,
+      "dismissed": 0,
+      "disputed": 0,
+      "resolved": 0,
+      "retracted": 0,
+      "signal": 0
+    },
+    "by_topic": {
+      "business": 0,
+      "climate": 0,
+      "health": 0,
+      "politics": 0,
+      "science": 1,
+      "security": 0,
+      "technology": 0,
+      "world": 1
+    },
+    "events": 1
+  },
+  "data_status": "fixture",
+  "events": [
+    {
+      "confidence": 0.94,
+      "first_seen": "2026-07-19T17:58:12Z",
+      "headline": "Valdenian Geological Institute reports magnitude 6.4 earthquake in the Kestrel Basin",
+      "id": "evt_01K0A2Z6RMTH7N4J9W8G5A2M1P",
+      "importance": 0.483,
+      "independent_source_count": 2,
+      "last_change_type": "confirmed",
+      "last_updated": "2026-07-19T18:37:44Z",
+      "locations": [
+        "XA",
+        "XA-KV"
+      ],
+      "path": "events/2026/07/19/17/evt_01K0A2Z6RMTH7N4J9W8G5A2M1P.json",
+      "status": "confirmed",
+      "summary": "The Valdenian Geological Institute reported a magnitude 6.4 earthquake in the Kestrel Basin, approximately 60 km off the western coast of Valdenia. The institute revised the preliminary magnitude upward from 6.1 after reprocessing regional station data. The Kestrel Port Authority reported no structural damage to port facilities.",
+      "topics": [
+        "science",
+        "world"
+      ],
+      "version": 3
+    }
+  ],
+  "generated_at": "2026-07-19T19:00:00Z",
+  "schema_version": "0.1.0",
+  "window": {
+    "extended_days": 14,
+    "extended_statuses": [
+      "developing",
+      "disputed"
+    ],
+    "from": "2026-07-05T19:00:00Z",
+    "recent_hours": 72,
+    "to": "2026-07-19T19:00:00Z"
+  }
+}

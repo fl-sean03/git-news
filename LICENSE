@@ -1,0 +1,59 @@
+# Licensing
+
+GIT News is dual-licensed. Software and published content are covered by different terms,
+because they are different things with different purposes.
+
+| What | License | File | SPDX |
+|---|---|---|---|
+| Software and machine-readable contracts | Apache License 2.0 | [`LICENSE-CODE`](LICENSE-CODE) | `Apache-2.0` |
+| Original GIT News content and published data | Creative Commons Attribution-NonCommercial 4.0 International | [`LICENSE-DATA`](LICENSE-DATA) | `CC-BY-NC-4.0` |
+
+Both files contain the unmodified official text of their license.
+
+## What falls under Apache 2.0
+
+- `platform/` — the ingestion, event-intelligence, and publishing platform
+- `schema/` — the public JSON Schemas
+- `.github/` — CI configuration
+
+The schemas are deliberately on the permissive side of the split. They are the interface
+consumers build against, and a NonCommercial restriction on an interface definition would
+prevent anyone from writing a commercial client, parser, or SDK for a public feed. That is
+not the intent. Implement against the schemas freely, including commercially.
+
+## What falls under CC BY-NC 4.0
+
+- The published ledger: `latest.*`, `events/`, `updates/`, `rankings/`, `digests/`,
+  `corrections/`, `feeds/`, `sources/`, `archives/`
+- `docs/`, `governance/`, `README.md`, `STATUS.md` — original prose
+
+Non-commercial use requires attribution and preservation of source links. Commercial use of
+the published data requires separate permission.
+
+## What is not ours to license
+
+Neither license extends to third-party material. Source articles, headlines, quotations, and
+any other publisher content referenced in the ledger remain the property of their respective
+owners and are governed by their own terms. GIT News licenses only its **original**
+contribution: event records, structured metadata, original summaries, and the relationships
+between claims and evidence.
+
+Individual records may identify additional source restrictions. Those restrictions control
+where they are stricter than this file.
+
+## A note on "NonCommercial"
+
+The boundary of NonCommercial is not sharply defined — CC BY-NC 4.0 defines it as use "not
+primarily intended for or directed towards commercial advantage or monetary compensation"
+(§1(i)), which leaves real cases genuinely ambiguous. If your intended use sits near that
+line, ask rather than assume.
+
+## Contributions
+
+Contributions to `platform/` and `schema/` are accepted under Apache 2.0. Contributions to
+documentation and published content are accepted under CC BY-NC 4.0. See
+[`CONTRIBUTING.md`](CONTRIBUTING.md).
+
+## Trademarks
+
+Nothing in either license grants rights to the GIT News name or marks.

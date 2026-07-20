@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "correction.schema.json",
+  "title": "GIT News correction",
+  "description": "A normalized correction record, appended to corrections/YYYY-MM.jsonl.\n\nCorrections never silently overwrite history (README line 432). The event file reflects the latest state and Git preserves every previous one, but a diff only shows that a value moved -- it cannot say the move was a correction rather than a development, and it cannot carry the reason or the evidence. That is what this record is for, and it is why corrections are first-class data rather than a change_type alone (README line 923).\n\nThe record is append-only. A correction that was itself wrong is superseded by a further correction, never edited.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "corrected_value",
+    "correction_type",
+    "data_status",
+    "event_id",
+    "evidence_urls",
+    "id",
+    "previous_value",
+    "published_at",
+    "reason",
+    "schema_version"
+  ],
+  "properties": {
+    "id": { "$ref": "common.defs.json#/$defs/CorrectionId" },
+
+    "event_id": {
+      "description": "Always present. A correction with no event to attach to is unpublishable -- there would be nothing for a consumer to re-check.",
+      "$ref": "common.defs.json#/$defs/EventId"
+    },
+
+    "claim_id": {
+      "description": "Optional: present when the correction lands on a specific claim, absent when it lands on an event-level field such as the headline or a location.",
+      "$ref": "common.defs.json#/$defs/ClaimId"
+    },
+
+    "published_at": { "$ref": "common.defs.json#/$defs/Timestamp" },
+
+    "correction_type": {
+      "title": "CorrectionType",
+      "description": "What kind of error was corrected. Mirrors the claim-type distinctions so a correction can be matched to what it actually corrected -- a `quantity` correction against an `occurrence` claim is a modelling error worth catching. `retraction` is included because withdrawing a statement is a correction of the strongest kind, and routing it through the same record keeps every withdrawal in one auditable stream.",
+      "enum": ["factual", "attribution", "quantity", "date", "scope", "retraction"]
+    },
+
+    "previous_value": {
+      "description": "What the record said before, rendered as text. Text rather than a typed JSON value because a correction spans field types -- a magnitude, a date, a name, a whole claim sentence -- and a union of every possible field type would be unvalidatable in practice. The empty string is permitted: it is the correct previous value when a field was absent.",
+      "type": "string",
+      "maxLength": 1000
+    },
+
+    "corrected_value": {
+      "description": "What it says now. Empty for a retraction, where there is no replacement value and inventing one would be worse than saying nothing.",
+      "type": "string",
+      "maxLength": 1000
+    },
+
+    "reason": {
+      "description": "Why the correction was made, in prose a reader can evaluate. Required, because 'Disagreement with framing is not, by itself, a factual correction' (README line 883) is only enforceable if every correction has to state its grounds.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000
+    },
+
+    "evidence_urls": {
+      "description": "At least one is required: 'Corrections require evidence' (README line 883). An unevidenced correction would let the ledger be rewritten by assertion, which is precisely the failure mode the version history exists to prevent.",
+      "type": "array",
+      "items": { "$ref": "common.defs.json#/$defs/Url" },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+
+    "schema_version": { "$ref": "common.defs.json#/$defs/SchemaVersion" },
+    "data_status": { "$ref": "common.defs.json#/$defs/DataStatus" }
+  }
+}

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Synthetic fixture. Valdenia Public Broadcasting does not exist; vpb.example is an
+  RFC 2606 reserved domain and cannot resolve. See docs/SOURCES.md section 9.
+
+  Exercises: RSS 2.0, RFC 822 dates, CDATA, a relative link, HTML entities that need no
+  DTD to resolve, an item whose guid is absent, and markup inside a description.
+-->
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Valdenia Public Broadcasting &mdash; National</title>
+    <link>https://vpb.example/news</link>
+    <description>National coverage from Valdenia Public Broadcasting.</description>
+    <language>en</language>
+    <lastBuildDate>Sat, 18 Jul 2026 12:00:00 GMT</lastBuildDate>
+
+    <item>
+      <title><![CDATA[Valdenian Geological Institute reports magnitude 5.4 near Aldermoor]]></title>
+      <link>https://vpb.example/news/2026/07/18/aldermoor-seismic-event?utm_source=rss&amp;utm_medium=feed</link>
+      <guid isPermaLink="false">vpb-2026-07-18-aldermoor-seismic</guid>
+      <pubDate>Sat, 18 Jul 2026 09:12:00 GMT</pubDate>
+      <dc:creator>Newsroom</dc:creator>
+      <description><![CDATA[<p>The Valdenian Geological Institute recorded a magnitude 5.4 event 40&nbsp;km north of Aldermoor at 09:04 local time.</p>]]></description>
+    </item>
+
+    <item>
+      <title>Kestrel Port Authority suspends overnight freight movements</title>
+      <link>/news/2026/07/18/kestrel-port-freight-suspension</link>
+      <guid isPermaLink="false">vpb-2026-07-18-kestrel-freight</guid>
+      <pubDate>Sat, 18 Jul 2026 07:45:00 GMT</pubDate>
+      <description>Calder Freight Group said scheduled sailings would resume once the assessment concluded.</description>
+    </item>
+
+    <item>
+      <title>Meridian Ministry of Trade publishes quarterly tariff schedule</title>
+      <link>https://vpb.example/news/2026/07/17/meridian-tariff-schedule/amp</link>
+      <pubDate>Fri, 17 Jul 2026 16:30:00 GMT</pubDate>
+      <description>The schedule takes effect at the start of the next quarter &amp; supersedes the interim notice.</description>
+    </item>
+  </channel>
+</rss>

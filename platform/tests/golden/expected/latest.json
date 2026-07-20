@@ -1,0 +1,147 @@
+{
+  "build_id": "bld_01K0A2Z6RMTH7N4J9W8G5A2G01",
+  "counts": {
+    "by_status": {
+      "confirmed": 2,
+      "developing": 1,
+      "dismissed": 1,
+      "disputed": 0,
+      "resolved": 0,
+      "retracted": 1,
+      "signal": 0
+    },
+    "by_topic": {
+      "business": 3,
+      "climate": 0,
+      "health": 0,
+      "politics": 4,
+      "science": 1,
+      "security": 0,
+      "technology": 1,
+      "world": 1
+    },
+    "events": 5
+  },
+  "data_status": "fixture",
+  "events": [
+    {
+      "confidence": 0.9,
+      "first_seen": "2026-07-19T18:15:00Z",
+      "headline": "Meridia extends export licensing to five-axis machining centres",
+      "id": "evt_01K0A2Z6RMTH7N4J9W8G5A2E04",
+      "importance": 0.464,
+      "independent_source_count": 1,
+      "last_change_type": "added",
+      "last_updated": "2026-07-19T18:45:00Z",
+      "locations": [
+        "XB"
+      ],
+      "path": "events/2026/07/19/18/evt_01K0A2Z6RMTH7N4J9W8G5A2E04.json",
+      "status": "developing",
+      "summary": "The revised Meridian controlled-equipment schedule adds five-axis machining centres to the categories requiring an export licence, effective 1 August 2026.",
+      "topics": [
+        "business",
+        "politics"
+      ],
+      "version": 3
+    },
+    {
+      "confidence": 0.934,
+      "first_seen": "2026-07-19T15:10:00Z",
+      "headline": "Meridian Ministry of Trade revises export licensing for precision machining equipment",
+      "id": "evt_01K0A2Z6RMTH7N4J9W8G5A2E02",
+      "importance": 0.454,
+      "independent_source_count": 2,
+      "last_change_type": "added",
+      "last_updated": "2026-07-19T18:15:00Z",
+      "locations": [
+        "XB"
+      ],
+      "path": "events/2026/07/19/15/evt_01K0A2Z6RMTH7N4J9W8G5A2E02.json",
+      "status": "confirmed",
+      "summary": "The Meridian Ministry of Trade published a revised controlled-equipment export schedule covering 51 equipment categories, expanding licensing requirements for precision machining equipment from 1 August 2026. Kestrel Islands transhipment operators expect additional documentation.",
+      "topics": [
+        "business",
+        "politics"
+      ],
+      "version": 4
+    },
+    {
+      "confidence": 0.82,
+      "first_seen": "2026-07-19T18:15:00Z",
+      "headline": "Meridia opens consultation on dual-use software export controls",
+      "id": "evt_01K0A2Z6RMTH7N4J9W8G5A2E05",
+      "importance": 0.325,
+      "independent_source_count": 2,
+      "last_change_type": "added",
+      "last_updated": "2026-07-19T18:15:00Z",
+      "locations": [
+        "XB"
+      ],
+      "path": "events/2026/07/19/18/evt_01K0A2Z6RMTH7N4J9W8G5A2E05.json",
+      "status": "confirmed",
+      "summary": "Alongside the equipment schedule revision, the Meridian Ministry of Trade opened a consultation on export controls for dual-use software. Kestrel Islands transhipment operators are among the respondents.",
+      "topics": [
+        "politics",
+        "technology"
+      ],
+      "version": 1
+    },
+    {
+      "confidence": 0.52,
+      "first_seen": "2026-07-19T16:35:00Z",
+      "headline": "Meridia updates controlled equipment schedule",
+      "id": "evt_01K0A2Z6RMTH7N4J9W8G5A2E03",
+      "importance": 0.316,
+      "independent_source_count": 1,
+      "last_change_type": "added",
+      "last_updated": "2026-07-19T17:40:00Z",
+      "locations": [
+        "XB"
+      ],
+      "path": "events/2026/07/19/16/evt_01K0A2Z6RMTH7N4J9W8G5A2E03.json",
+      "status": "dismissed",
+      "summary": "A syndicated report described an update to Meridia's list of equipment categories requiring an export licence. The report was a copy of the Meridian Wire Service story already tracked as a separate event.",
+      "topics": [
+        "business",
+        "politics"
+      ],
+      "version": 2
+    },
+    {
+      "confidence": 0.0,
+      "first_seen": "2026-07-19T14:05:00Z",
+      "headline": "Kestrel Islands port authority issues coastal wave advisory after offshore earthquake",
+      "id": "evt_01K0A2Z6RMTH7N4J9W8G5A2E01",
+      "importance": 0.19,
+      "independent_source_count": 3,
+      "last_change_type": "added",
+      "last_updated": "2026-07-19T17:05:00Z",
+      "locations": [
+        "XA",
+        "XA-KB",
+        "XC"
+      ],
+      "path": "events/2026/07/19/14/evt_01K0A2Z6RMTH7N4J9W8G5A2E01.json",
+      "status": "retracted",
+      "summary": "The Kestrel Islands Port Authority withdrew its coastal wave advisory after the Valdenian Geological Institute revised the offshore earthquake to magnitude 5.2 at greater depth. Tide gauge records show no wave arrival.",
+      "topics": [
+        "science",
+        "world"
+      ],
+      "version": 4
+    }
+  ],
+  "generated_at": "2026-07-19T19:00:00Z",
+  "schema_version": "0.1.0",
+  "window": {
+    "extended_days": 14,
+    "extended_statuses": [
+      "developing",
+      "disputed"
+    ],
+    "from": "2026-07-05T19:00:00Z",
+    "recent_hours": 72,
+    "to": "2026-07-19T19:00:00Z"
+  }
+}

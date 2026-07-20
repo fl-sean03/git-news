@@ -1,0 +1,128 @@
+{
+  "build_id": "bld_01K0A2Z6RMTH7N4J9W8G5A2B01",
+  "corrections": [],
+  "data_status": "fixture",
+  "events": [
+    {
+      "claims": [
+        {
+          "claim_type": "occurrence",
+          "confidence": 0.55,
+          "core": true,
+          "evidence": [
+            {
+              "quote": "The Valdenian Geological Institute said it recorded an offshore earthquake west of the Kestrel Basin shortly before 13:40 UTC.",
+              "source_id": "src_01K0A2Z6RMTH7N4J9W8G5A2D01",
+              "span_hash": "sha256-16:385be261fc5584a2",
+              "stance": "supports"
+            }
+          ],
+          "extractor_version": "claims-0.1.0",
+          "first_seen": "2026-07-19T14:05:00Z",
+          "human_reviewed": false,
+          "id": "clm_01K0A2Z6RMTH7N4J9W8G5A2C01",
+          "last_evaluated": "2026-07-19T14:05:00Z",
+          "ruleset_version": "v1",
+          "status": "proposed",
+          "text": "The Valdenian Geological Institute recorded an offshore earthquake west of the Kestrel Basin."
+        }
+      ],
+      "confidence": 0.55,
+      "data_status": "fixture",
+      "entities": [
+        {
+          "id": "geo-xa",
+          "name": "Valdenia",
+          "type": "country"
+        },
+        {
+          "id": "geo-xc",
+          "name": "Kestrel Islands",
+          "type": "country"
+        },
+        {
+          "id": "org-kestrel-port-authority",
+          "name": "Kestrel Port Authority",
+          "type": "organization"
+        },
+        {
+          "id": "org-valdenian-geological-institute",
+          "name": "Valdenian Geological Institute",
+          "type": "organization"
+        }
+      ],
+      "first_seen": "2026-07-19T14:05:00Z",
+      "headline": "Kestrel Islands port authority issues coastal wave advisory after offshore earthquake",
+      "id": "evt_01K0A2Z6RMTH7N4J9W8G5A2E01",
+      "importance": 0.245,
+      "independent_source_count": 1,
+      "language": "en",
+      "last_change_type": "added",
+      "last_updated": "2026-07-19T14:05:00Z",
+      "locations": [
+        "XA",
+        "XA-KB",
+        "XC"
+      ],
+      "merged_from": [],
+      "provenance": {
+        "build_id": "bld_01K0A2Z6RMTH7N4J9W8G5A2B01",
+        "code_version": "0.1.0",
+        "ruleset_version": "v1",
+        "schema_version": "0.1.0"
+      },
+      "published_at": "2026-07-19T14:05:00Z",
+      "ranking_hints": {
+        "affected_population": 0.34,
+        "duplication_ratio": 0.0,
+        "economic_consequence": 0.22,
+        "escalation_potential": 0.18,
+        "geographic_scope": 0.3,
+        "institutional_consequence": 0.26,
+        "irreversibility": 0.15,
+        "novelty": 0.72,
+        "persistence": 0.24,
+        "policy_significance": 0.2,
+        "scientific_significance": 0.68,
+        "security_consequence": 0.12
+      },
+      "schema_version": "0.1.0",
+      "slug": "kestrel-islands-coastal-wave-advisory",
+      "sources": [
+        {
+          "content_hash": "sha256:ffc319117a9da40df35ad8ff555649b09f232c16350a9b7a96707c322c85e0da",
+          "id": "src_01K0A2Z6RMTH7N4J9W8G5A2D01",
+          "independence_group": "valdenia-public-broadcasting",
+          "language": "en",
+          "published_at": "2026-07-19T13:52:00Z",
+          "publisher_id": "pub_01K0A2Z6RMTH7N4J9W8G5A2M5T",
+          "publisher_name": "Valdenia Public Broadcasting",
+          "reliability_tier": "A",
+          "retrieved_at": "2026-07-19T14:04:12Z",
+          "source_type": "primary_reporting",
+          "title": "Offshore earthquake recorded west of the Kestrel Basin",
+          "url": "https://vpb.example/news/2026/07/19/kestrel-basin-offshore-earthquake"
+        }
+      ],
+      "split_into": [],
+      "status": "signal",
+      "summary": "The Valdenian Geological Institute reported an offshore earthquake west of the Kestrel Basin. Initial broadcast reporting described a moderate event with no confirmed damage.",
+      "superseded_by": null,
+      "supersedes": null,
+      "topics": [
+        "science",
+        "world"
+      ],
+      "version": 1
+    }
+  ],
+  "expected_change_types": {
+    "evt_01K0A2Z6RMTH7N4J9W8G5A2E01": "added"
+  },
+  "name": "added",
+  "published_at": "2026-07-19T14:05:00Z",
+  "removed": [],
+  "schema_version": "0.1.0",
+  "step": 1,
+  "summary": "A new event enters the feed as a signal: one tier-A source, one core claim nothing has yet evaluated."
+}
